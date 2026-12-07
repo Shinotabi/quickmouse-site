@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QUICKMOUSE · Not on the list.</title>
 <meta name="description" content="You are a killer cell with no papers. Your mouse is the vehicle. A precision racer through eight organs of a living body. Wishlist on Steam.">
 <meta property="og:title" content="QUICKMOUSE · Not on the list.">
@@ -11,8 +11,10 @@
 <meta property="og:url" content="https://quickmouse.de/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060c">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/archivo-var-latin.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face {
   font-family: "Archivo";
@@ -22,233 +24,609 @@
   font-display: swap;
 }
 :root {
-  --ink: #04060c;
-  --ink-2: #0a0e18;
-  --line: rgba(255,255,255,.14);
-  --text: rgba(255,255,255,.88);
-  --mute: rgba(255,255,255,.55);
-  --cyan: #73ffff;        /* du: Killerzelle, Heilung */
-  --gold: #ffd35a;        /* Vorwarnung, Gold-Medaille */
-  --m: clamp(20px, 4vw, 56px);
+  --ink: #05060c;
+  --ink-2: #0a0d18;
+  --line: rgba(236,244,255,.12);
+  --line-2: rgba(236,244,255,.24);
+  --text: rgba(236,244,255,.86);
+  --mute: rgba(236,244,255,.52);
+  --dim: rgba(236,244,255,.28);
+  --cyan: #73ffff;          /* du: Killerzelle, Heilung */
+  --gold: #ffd35a;          /* Vorwarnung, Gold */
+  --tox: #c4ff3d;           /* Feind: Erreger, Befall */
+  --m: clamp(18px, 3.6vw, 64px);
+  --nav: 68px;
 }
 * { box-sizing: border-box; }
-html { background: var(--ink); color: var(--text); scroll-behavior: smooth; }
-body { margin: 0; font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 82, "wght" 420;
-  font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
+html { background: var(--ink); color: var(--text); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 84, "wght" 400;
+  font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--cyan); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  html.cell, html.cell a, html.cell button { cursor: url("assets/cursor.png") 2 2, auto;
+    cursor: -webkit-image-set(url("assets/cursor.png") 1x, url("assets/cursor@2x.png") 2x) 2 2, auto;
+    cursor: image-set(url("assets/cursor.png") 1x, url("assets/cursor@2x.png") 2x) 2 2, auto; }
+}
 
-/* Typografie wie im Spiel: Display extra-schmal und schwer, Labels gesperrt, Feines leicht */
-.display { font-variation-settings: "wdth" 62, "wght" 820; line-height: .88; letter-spacing: 0; text-transform: uppercase; margin: 0; }
-.label { font-variation-settings: "wdth" 100, "wght" 580; letter-spacing: .14em; font-size: 13px; text-transform: uppercase; color: var(--mute); }
-.label.cyan { color: var(--cyan); }
-.light { font-variation-settings: "wdth" 72, "wght" 250; text-transform: uppercase; letter-spacing: .01em; }
-.wrap { padding: 0 var(--m); max-width: 1600px; margin: 0 auto; }
-section { padding: clamp(72px, 11vw, 160px) 0; border-top: 1px solid var(--line); }
-h2.display { font-size: clamp(48px, 8vw, 128px); }
-.rule { width: 64px; height: 2px; background: var(--cyan); margin: 28px 0; border: 0; }
+/* ---------- Typografie wie im Spiel ---------- */
+.disp { font-variation-settings: "wdth" 62, "wght" 820; line-height: .86; text-transform: uppercase; margin: 0; letter-spacing: 0; }
+.lt { font-variation-settings: "wdth" 72, "wght" 250; text-transform: uppercase; line-height: 1.02; letter-spacing: .005em; }
+.lab { font-variation-settings: "wdth" 100, "wght" 620; letter-spacing: .16em; font-size: 12px; line-height: 1.3; text-transform: uppercase; color: var(--mute); }
+.num { font-variation-settings: "wdth" 68, "wght" 240; font-feature-settings: "tnum" 1; line-height: 1; }
+.cy { color: var(--cyan); }
+.go { color: var(--gold); }
+.tx { color: var(--tox); }
+.wh { color: #fff; }
+.wrap { padding: 0 var(--m); max-width: 1720px; margin: 0 auto; position: relative; }
 
-/* Kopf */
-nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-  padding: 18px var(--m); background: linear-gradient(rgba(4,6,12,.85), rgba(4,6,12,0)); }
-nav .brand { display: flex; gap: 14px; align-items: center; text-decoration: none; }
-nav .brand img { width: 34px; height: 34px; }
-nav .links { display: flex; gap: clamp(14px, 2.5vw, 36px); }
-nav .links a { text-decoration: none; }
-nav .links a:hover { color: #fff; }
+/* Eckmarken statt Kästen */
+.cm { --cc: rgba(236,244,255,.36); --cl: 14px;
+  background:
+    linear-gradient(var(--cc),var(--cc)) 0 0 / var(--cl) 1px, linear-gradient(var(--cc),var(--cc)) 0 0 / 1px var(--cl),
+    linear-gradient(var(--cc),var(--cc)) 100% 0 / var(--cl) 1px, linear-gradient(var(--cc),var(--cc)) 100% 0 / 1px var(--cl),
+    linear-gradient(var(--cc),var(--cc)) 0 100% / var(--cl) 1px, linear-gradient(var(--cc),var(--cc)) 0 100% / 1px var(--cl),
+    linear-gradient(var(--cc),var(--cc)) 100% 100% / var(--cl) 1px, linear-gradient(var(--cc),var(--cc)) 100% 100% / 1px var(--cl);
+  background-repeat: no-repeat; }
 
-/* Bühne */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
-.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(4,6,12,.86) 0%, rgba(4,6,12,.5) 38%, rgba(4,6,12,0) 64%),
-              linear-gradient(0deg, var(--ink) 0%, rgba(4,6,12,0) 30%); }
-.hero .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(48px, 9vh, 120px); }
-.hero h1 { font-size: clamp(96px, 17vw, 300px); color: #fff; }
-.hero .tag { font-size: clamp(30px, 3.6vw, 56px); color: var(--cyan); margin: 18px 0 12px; }
-.hero p.sub { max-width: 34em; color: var(--text); margin: 0 0 34px; }
-.cta { display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; border: 1px solid var(--cyan); color: #fff;
-  text-decoration: none; background: rgba(115,255,255,.08); transition: background .2s; }
-.cta:hover { background: rgba(115,255,255,.2); }
-.cta.ghost { border-color: var(--line); background: none; }
-.ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+/* Abschnittskopf: Nummer, Name, Haarlinie */
+.shead { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(22px, 3vw, 40px); }
+.shead i { flex: 1; height: 1px; background: var(--line-2); }
+h2.disp { font-size: clamp(54px, 8.4vw, 150px); color: #fff; }
 
-/* Prämisse */
-.two { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.two p { font-size: clamp(18px, 1.5vw, 22px); max-width: 36em; }
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: clamp(48px, 7vw, 96px); }
-.pillars div { border-top: 1px solid var(--line); padding-top: 22px; }
-.pillars h3 { font-size: clamp(30px, 3vw, 44px); margin: 10px 0 12px; }
-.pillars p { color: var(--mute); margin: 0; }
+/* Knöpfe */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 14px; height: 58px; padding: 0 28px;
+  font-variation-settings: "wdth" 100, "wght" 700; letter-spacing: .16em; font-size: 13px; text-transform: uppercase; color: #fff;
+  transition: color .2s, background .2s, transform .2s; white-space: nowrap; overflow: hidden; }
+.btn.pri { background: var(--cyan); color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.btn.pri::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .6s ease; }
+.btn.pri:hover::after { transform: translateX(120%); }
+.btn.pri:hover { background: #c8ffff; }
+.btn.ghost { --cc: rgba(236,244,255,.6); }
+.btn.ghost:hover { --cc: var(--cyan); color: var(--cyan); }
+.btn .ar { font-variation-settings: "wdth" 100, "wght" 400; letter-spacing: 0; font-size: 18px; transition: transform .2s; }
+.btn:hover .ar { transform: translateX(4px); }
 
-/* Reise */
-.organs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); }
-.organ { position: relative; background: var(--ink-2); overflow: hidden; }
-.organ img { width: 100%; aspect-ratio: 16/10; object-fit: cover; transition: transform .6s ease, filter .6s; filter: saturate(.9) brightness(.85); }
-.organ:hover img { transform: scale(1.04); filter: none; }
-.organ .txt { padding: 20px 22px 26px; }
-.organ .no { color: var(--cyan); }
-.organ h3 { font-size: clamp(30px, 2.6vw, 42px); margin: 6px 0 4px; }
-.organ .verb { color: var(--cyan); font-size: 20px; margin-bottom: 10px; }
-.organ p { color: var(--mute); font-size: 15px; margin: 0; }
+/* Auftauchen beim Scrollen */
+[data-rv] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+[data-rv].in { opacity: 1; transform: none; }
+[data-rv="2"] { transition-delay: .12s; } [data-rv="3"] { transition-delay: .24s; } [data-rv="4"] { transition-delay: .36s; }
 
-/* Vollbild-Bild */
-.bleed { position: relative; border-top: 1px solid var(--line); }
-.bleed img { width: 100%; height: min(80vh, 900px); object-fit: cover; }
-.bleed .cap { position: absolute; left: var(--m); bottom: var(--m); max-width: 32em; }
-.bleed .cap h2 { font-size: clamp(44px, 6vw, 96px); color: #fff; }
-.bleed::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(0deg, rgba(4,6,12,.9) 0%, rgba(4,6,12,0) 45%); }
-.bleed .cap { z-index: 2; }
+/* ---------- Kopfleiste ---------- */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--nav); display: flex; align-items: center; gap: 28px;
+  padding: 0 var(--m); transition: background .3s, box-shadow .3s; }
+.top.solid { background: rgba(5,6,12,.8); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img.sig { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(115,255,255,.35)); transition: transform .4s; }
+.brand:hover img.sig { transform: rotate(-14deg) scale(1.06); }
+.brand img.wm { height: 17px; width: auto; }
+.tabs { display: flex; gap: clamp(14px, 2.2vw, 34px); margin-left: auto; }
+.tabs a { position: relative; font-variation-settings: "wdth" 72, "wght" 300; font-size: 19px; text-transform: uppercase; color: var(--mute);
+  padding: 6px 0; transition: color .2s; }
+.tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.tabs a:hover, .tabs a.on { color: #fff; }
+.tabs a.on::after { transform: scaleX(1); }
+.tabs a sup { font-size: 9px; letter-spacing: .1em; color: var(--cyan); margin-left: 3px; font-variation-settings: "wdth" 100, "wght" 700; }
+.top > .btn { height: 42px; padding: 0 20px; font-size: 12px; margin-left: auto; }
+.tabs + .btn { margin-left: 0; }
 
-/* Zellen */
-.cells { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin-top: 48px; }
-.cells figure { margin: 0; background: var(--ink-2); padding: 0 0 16px; text-align: center; }
-.cells img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.cells figcaption { font-size: 12px; }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: 72px; }
-.facts .n { font-variation-settings: "wdth" 68, "wght" 240; font-size: clamp(56px, 6vw, 96px); line-height: 1; color: #fff; }
+/* ---------- Bleibendes HUD: Tempo und Sektor ---------- */
+/* Tempometer in der Kopfleiste */
+.hud-speed { display: flex; align-items: center; gap: 12px; margin-left: clamp(18px, 3vw, 48px); padding-left: clamp(18px, 3vw, 48px); border-left: 1px solid var(--line); height: 34px; pointer-events: none; }
+.hud-speed .v { font-size: 26px; color: #fff; min-width: 3.4ch; text-align: right; line-height: 1; }
+.hud-speed .meter { display: flex; flex-direction: column; gap: 6px; }
+.hud-speed .bar { width: clamp(80px, 8vw, 140px); height: 2px; background: var(--line); position: relative; }
+.hud-speed .bar b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.hud-speed .bar u { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--gold); left: 37.5%; }
+.hud-speed .top-v { color: var(--dim); }
+/* Sektorleiste am rechten Rand */
+.hud-sector { position: fixed; right: clamp(6px, .8vw, 14px); top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; }
+.hud-sector .ticks { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+.hud-sector .ticks a { width: 26px; height: 22px; position: relative; display: block; }
+.hud-sector .ticks a::before { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 2px; background: var(--line-2); transition: width .3s, background .3s; }
+.hud-sector .ticks a:hover::before { background: #fff; width: 16px; }
+.hud-sector .ticks a.on::before { background: var(--cyan); width: 20px; box-shadow: 0 0 8px var(--cyan); }
+.hud-sector .ticks a span { position: absolute; right: 0; top: -3px; font-size: 9px; letter-spacing: .1em; color: var(--cyan); font-variation-settings: "wdth" 100, "wght" 700; opacity: 0; transition: opacity .3s; }
+.hud-sector .ticks a.on span { opacity: 1; }
+.hud-sector > .lab { display: none; }
+.hud-sector .nm { color: #fff; }
 
-/* Roadmap */
-.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); }
-.road > div { background: var(--ink); padding: clamp(24px, 3vw, 44px); }
-.road h3 { font-size: clamp(40px, 4vw, 64px); margin: 12px 0 20px; }
-.road ul { list-style: none; padding: 0; margin: 0; }
-.road li { padding: 12px 0 12px 22px; border-top: 1px solid var(--line); position: relative; }
-.road li::before { content: ""; position: absolute; left: 0; top: 22px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--mute); }
-.road .now li::before { background: var(--cyan); border-color: var(--cyan); }
-.road .now { box-shadow: inset 0 2px 0 var(--cyan); }
-.road small { display: block; color: var(--mute); font-size: 14px; }
+/* Toast: neuer Akteneintrag */
+.toast { position: fixed; right: var(--m); top: calc(var(--nav) + 16px); z-index: 50; width: min(340px, calc(100vw - 2 * var(--m)));
+  padding: 16px 18px 16px 20px; background: rgba(8,12,22,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 2px 0 0 var(--cyan), 0 20px 60px rgba(0,0,0,.5); transform: translateX(calc(100% + 80px)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.toast.show { transform: none; }
+.toast .t { font-variation-settings: "wdth" 72, "wght" 300; font-size: 26px; color: #fff; text-transform: uppercase; line-height: 1.05; margin: 6px 0 4px; }
+
+/* ---------- Bühne: Live-Material ---------- */
+.hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #000; }
+.hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .shade { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5,6,12,.78) 0%, rgba(5,6,12,.4) 34%, rgba(5,6,12,0) 60%),
+    linear-gradient(0deg, rgba(5,6,12,.96) 0%, rgba(5,6,12,.3) 26%, rgba(5,6,12,0) 46%),
+    linear-gradient(180deg, rgba(5,6,12,.7) 0%, rgba(5,6,12,0) 22%); }
+.hero .flash { position: absolute; inset: 0; background: radial-gradient(circle at 60% 45%, rgba(115,255,255,.3), transparent 60%); opacity: 0; pointer-events: none; }
+.hero .flash.go { animation: flash .45s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+.hud-lv { position: absolute; left: var(--m); top: calc(var(--nav) + 22px); z-index: 3; }
+.hud-lv .lab { color: var(--text); display: flex; gap: 10px; align-items: center; }
+.hud-lv .lab i { display: inline-block; width: 38px; height: 1px; background: var(--line-2); }
+.hud-lv .nm { font-size: clamp(26px, 2.6vw, 44px); color: #fff; margin-top: 4px; }
+.hud-time { position: absolute; left: 50%; top: calc(var(--nav) + 18px); transform: translateX(-50%); z-index: 3; text-align: center; }
+.hud-time .num { font-size: clamp(34px, 3.4vw, 58px); color: #fff; }
+.hud-time .lab { margin-top: 6px; font-size: 10px; }
+.hud-att { position: absolute; right: var(--m); top: calc(var(--nav) + 22px); z-index: 3; text-align: right; }
+.hud-att .num { font-size: clamp(26px, 2.6vw, 44px); color: #fff; margin-top: 4px; }
+.hero .brandblock { position: absolute; z-index: 3; left: var(--m); bottom: clamp(70px, 11vh, 150px); width: min(760px, 92vw); }
+.hero h1 { margin: 14px 0 0; }
+.hero h1 img { width: clamp(220px, min(34vw, 52vh), 640px); height: auto; filter: drop-shadow(0 6px 40px rgba(0,0,0,.45)); }
+.hero .tag { font-size: clamp(26px, min(3.3vw, 5vh), 58px); color: var(--cyan); margin: 18px 0 0; }
+.hero .rule { width: 64px; height: 2px; background: var(--cyan); margin: 22px 0 18px; }
+.hero .caps { font-variation-settings: "wdth" 100, "wght" 620; letter-spacing: .16em; font-size: 13px; line-height: 2; color: #fff; margin: 0 0 30px; text-transform: uppercase; }
+.ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.reel { position: absolute; z-index: 3; right: var(--m); bottom: clamp(84px, 13vh, 150px); width: min(480px, 36vw); }
+.reel .lab { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.reel .live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff4646; margin-right: 8px; vertical-align: 1px; animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.reel .segs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.reel .segs button { position: relative; height: 34px; text-align: left; }
+.reel .segs button span { font-size: 10px; letter-spacing: .12em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; transition: color .3s; }
+.reel .segs button::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line-2); }
+.reel .segs button b { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.reel .segs button:hover span { color: #fff; }
+.reel .segs button.on span { color: var(--cyan); }
+.reel .segs button.done b { width: 100%; background: rgba(115,255,255,.4); box-shadow: none; }
+.scrollcue { position: absolute; z-index: 3; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.scrollcue i { width: 1px; height: 44px; background: linear-gradient(var(--cyan), transparent); animation: cue 2s infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Laufband */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; background: var(--ink); position: relative; z-index: 2; }
+.marquee .track { display: flex; gap: 48px; width: max-content; animation: run 40s linear infinite; }
+.marquee span { font-variation-settings: "wdth" 62, "wght" 820; font-size: clamp(38px, 5vw, 76px); line-height: 1; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.marquee span.o { color: transparent; -webkit-text-stroke: 1px rgba(236,244,255,.5); }
+.marquee span.c { color: var(--cyan); font-variation-settings: "wdth" 72, "wght" 250; }
+.marquee em { font-style: normal; color: var(--cyan); font-size: clamp(22px, 2.6vw, 40px); align-self: center; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+section { position: relative; padding: clamp(90px, 12vw, 190px) 0; }
+
+/* ---------- 01 Der Motor: Fallen-Level ---------- */
+.engine .grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(36px, 5vw, 96px); align-items: center; }
+.engine p.big { font-size: clamp(18px, 1.45vw, 22px); max-width: 30em; }
+.engine p.big b { color: #fff; font-variation-settings: "wdth" 84, "wght" 600; }
+.trap { position: relative; aspect-ratio: 16 / 9.4; --cc: rgba(236,244,255,.45); --cl: 22px; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.trap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trap .bg { position: absolute; inset: 1px; background: url("assets/trap-bg.webp") center / cover; opacity: .45; filter: saturate(.8);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, transparent 85%); mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, transparent 85%); }
+.trap .th { position: absolute; left: 22px; right: 22px; top: 18px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.trap .th .nm { font-size: clamp(20px, 1.8vw, 30px); color: #fff; margin-top: 2px; }
+.trap .th .tm { text-align: center; }
+.trap .th .tm .num { font-size: clamp(26px, 2.4vw, 40px); color: #fff; }
+.trap .th .at { text-align: right; }
+.trap .th .at .num { font-size: clamp(20px, 1.8vw, 30px); color: #fff; margin-top: 2px; }
+.trap .msg { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; pointer-events: none; }
+.stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); opacity: 0; pointer-events: none;
+  font-variation-settings: "wdth" 62, "wght" 820; text-transform: uppercase; font-size: clamp(40px, 5vw, 84px); line-height: 1; padding: 8px 18px 2px;
+  border: 3px solid currentColor; white-space: nowrap; background: rgba(5,6,12,.55); }
+.stamp.show { animation: stamp 1.6s cubic-bezier(.2,1.4,.3,1) forwards; }
+.stamp .sub { display: block; font-variation-settings: "wdth" 100, "wght" 700; font-size: 12px; letter-spacing: .18em; text-align: center; margin: 4px 0 8px; }
+@keyframes stamp { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(-6deg) scale(1.7); } 12% { opacity: 1; transform: translate(-50%,-50%) rotate(-6deg) scale(1); }
+  80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) rotate(-6deg) scale(1); } }
+.engine .legend { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 16px; }
+.engine .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: currentColor; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(64px, 8vw, 120px); }
+.pillar { padding: clamp(22px, 2.4vw, 36px); position: relative; transition: background-color .3s; }
+.pillar:hover { --cc: var(--cyan); background-color: rgba(115,255,255,.03); }
+.pillar h3 { font-size: clamp(30px, 2.8vw, 46px); color: #fff; margin: 14px 0 12px; }
+.pillar p { color: var(--mute); margin: 0; }
+.pillar .k { position: absolute; right: clamp(22px, 2.4vw, 36px); top: clamp(22px, 2.4vw, 36px); }
+
+/* ---------- 02 Körperkarte ---------- */
+.map .grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 80px); align-items: start; margin-top: clamp(30px, 4vw, 56px); }
+.body { position: relative; aspect-ratio: 950 / 1250; width: 100%; max-width: calc(86vh * .76); margin: 0 auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect; }
+.body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s ease; }
+.body img.on { opacity: 1; }
+.body .hot { position: absolute; height: 4.6%; transform: translateY(-50%); z-index: 2; }
+.body .hot:focus-visible { outline: 1px solid var(--cyan); }
+.body .hot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(115,255,255,.14), transparent); opacity: 0; transition: opacity .25s; }
+.body .hot:hover::after { opacity: 1; }
+.panel .row1 { display: flex; align-items: center; gap: 14px; }
+.panel .row1 i { flex: 1; height: 1px; background: var(--line-2); }
+.panel h3 { font-size: clamp(64px, 7.6vw, 140px); color: #fff; margin: 14px 0 0; }
+.panel .verb { font-size: clamp(24px, 2.4vw, 40px); color: var(--cyan); margin-top: 8px; }
+.preview { position: relative; aspect-ratio: 16 / 9; margin-top: clamp(20px, 2.4vw, 34px); background-color: #000; --cc: rgba(236,244,255,.7); --cl: 18px; }
+.preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.preview .frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.preview .chip { position: absolute; z-index: 3; left: 14px; top: 12px; color: #fff; }
+.preview .chip.r { left: auto; right: 14px; color: var(--tox); }
+.preview .wipe { position: absolute; inset: 0; z-index: 2; background: var(--ink); transform: scaleX(0); pointer-events: none; }
+.preview .wipe.go { animation: wipe .6s cubic-bezier(.7,0,.3,1); }
+@keyframes wipe { 0% { transform: scaleX(0); transform-origin: right; } 49% { transform: scaleX(1); transform-origin: right; } 51% { transform: scaleX(1); transform-origin: left; } 100% { transform: scaleX(0); transform-origin: left; } }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 36px); margin-top: clamp(20px, 2.4vw, 30px); }
+.facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; align-content: start; }
+.facts dt { padding-top: 3px; }
+.facts dd { margin: 0; color: #fff; font-variation-settings: "wdth" 84, "wght" 500; }
+.facts dd.tx { color: var(--tox); text-transform: uppercase; letter-spacing: .04em; }
+.threat { display: flex; gap: 3px; margin-top: 4px; }
+.threat b { width: 14px; height: 10px; background: var(--line); transform: skewX(-18deg); }
+.threat b.f { background: var(--gold); box-shadow: 0 0 8px rgba(255,211,90,.5); }
+.tests { list-style: none; margin: 0; padding: 0; }
+.tests li { display: grid; grid-template-columns: 30px 1fr auto; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.tests li:last-child { border-bottom: 1px solid var(--line); }
+.tests .n { font-size: 12px; color: var(--cyan); font-variation-settings: "wdth" 100, "wght" 700; letter-spacing: .1em; }
+.tests .t { font-variation-settings: "wdth" 72, "wght" 300; font-size: 22px; text-transform: uppercase; color: #fff; line-height: 1; }
+.tests .g { font-size: 10px; }
+.panel .desc { color: var(--mute); margin: 18px 0 0; max-width: 40em; }
+.otabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 26px; }
+.otabs button { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.otabs button { font-variation-settings: "wdth" 100, "wght" 700; font-size: 11px; letter-spacing: .14em; padding: 9px 10px; color: var(--mute); position: relative; text-transform: uppercase; }
+.otabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.otabs button:hover { color: #fff; }
+.otabs button.on { color: var(--cyan); }
+.otabs button.on::after { background: rgba(115,255,255,.35); }
+.otabs button .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--cyan); z-index: 1; }
+
+/* ---------- 03 Heilung: Vollbild ---------- */
+.heal { position: relative; height: min(96vh, 1000px); min-height: 560px; overflow: hidden; background: #000; padding: 0; }
+.heal video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heal::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5,6,12,.95) 0%, rgba(5,6,12,.2) 40%, rgba(5,6,12,0) 60%), linear-gradient(180deg, var(--ink) 0%, rgba(5,6,12,0) 16%); }
+.heal .cap { position: absolute; z-index: 2; left: var(--m); right: var(--m); bottom: clamp(48px, 8vh, 110px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+.heal h2.disp { font-size: clamp(64px, 11vw, 210px); color: var(--cyan); text-shadow: 0 0 60px rgba(115,255,255,.35); }
+.heal p { max-width: 30em; margin: 0; }
+
+/* ---------- 04 Zellausgabe ---------- */
+.issue .grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: start; margin-top: clamp(30px, 4vw, 56px); }
+.issue .col h4 { margin: 0 0 10px; }
+.olist { list-style: none; margin: 0 0 30px; padding: 0; }
+.olist button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 7px 14px; text-align: left; position: relative; }
+.olist button .nm { font-variation-settings: "wdth" 84, "wght" 520; font-size: 15px; text-transform: uppercase; color: var(--mute); letter-spacing: .02em; transition: color .2s; }
+.olist button .nd { font-size: 9px; letter-spacing: .14em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; text-transform: uppercase; text-align: right; }
+.olist button::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: transparent; transition: background .2s; }
+.olist button:hover .nm, .olist button.on .nm { color: #fff; }
+.olist button.on::before { background: var(--cyan); }
+.olist button.on .nd { color: var(--cyan); }
+.specimen { position: relative; text-align: center; }
+.specimen .ring { position: relative; aspect-ratio: 1; width: min(100%, 440px); margin: 0 auto; }
+.specimen .ring::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(115,255,255,.2), transparent 62%); animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .7; } }
+.specimen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: opacity .16s;
+  -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 66%); mask-image: radial-gradient(circle, #000 42%, transparent 66%);
+  animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px) rotate(4deg); } }
+.specimen .nm { font-size: clamp(36px, 3.6vw, 62px); color: #fff; margin-top: 10px; }
+.specimen .bio { font-size: clamp(18px, 1.5vw, 24px); color: var(--text); margin-top: 8px; }
+.specimen .needs { margin-top: 16px; }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 8px currentColor; background: currentColor; }
+
+/* ---------- 05 Personalakte ---------- */
+.file .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+.file .stats { display: flex; gap: clamp(20px, 3vw, 48px); }
+.file .stats .num { font-size: clamp(30px, 3vw, 48px); color: #fff; margin-top: 6px; }
+.file .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2.6vw, 44px); margin-top: clamp(34px, 4vw, 64px); }
+.file .cols h4 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); color: var(--cyan); }
+.entry { padding: 11px 0 11px 14px; position: relative; }
+.entry::before { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 2px; background: var(--line); }
+.entry .t { font-variation-settings: "wdth" 72, "wght" 300; font-size: 20px; text-transform: uppercase; color: var(--dim); line-height: 1.05; transition: color .4s; }
+.entry .l { font-size: 9px; letter-spacing: .14em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; margin-top: 4px; text-transform: uppercase; }
+.entry .here { display: inline-block; margin-left: 8px; color: var(--cyan); }
+.entry.got::before { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.entry.got .t { color: #fff; }
+.entry.got .l { color: var(--text); }
+.entry.flash { animation: got 1.4s ease-out; }
+@keyframes got { 0% { background: rgba(115,255,255,.3); } 100% { background: transparent; } }
+
+/* ---------- 06 Einsatzplan ---------- */
+.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 4vw, 56px); }
+.phase { padding: clamp(24px, 2.6vw, 40px); position: relative; }
+.phase.now { --cc: var(--cyan); background-color: rgba(115,255,255,.035); }
+.phase .st { display: flex; justify-content: space-between; align-items: center; }
+.phase .st .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+.phase.now .st .dot::before { box-shadow: 0 0 10px var(--cyan); animation: blink 1.6s infinite; }
+.phase h3 { font-size: clamp(40px, 4vw, 70px); color: #fff; margin: 18px 0 8px; }
+.phase .pg { height: 2px; background: var(--line); margin: 16px 0 18px; position: relative; }
+.phase .pg b { position: absolute; inset: 0 auto 0 0; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); width: 0; transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
+.phase:not(.now) .pg b { background: var(--gold); box-shadow: none; }
+.phase ul { list-style: none; margin: 0; padding: 0; }
+.phase li { padding: 11px 0 11px 26px; border-top: 1px solid var(--line); position: relative; }
+.phase li::before { content: ""; position: absolute; left: 1px; top: 18px; width: 8px; height: 8px; border: 1px solid var(--mute); transform: rotate(45deg); }
+.phase.now li::before { background: var(--cyan); border-color: var(--cyan); }
+.phase li small { display: block; color: var(--mute); font-size: 14px; }
 .note { color: var(--mute); margin-top: 28px; font-size: 15px; }
 
-footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
-footer a { text-decoration: none; }
+/* ---------- Schluss ---------- */
+.finale { position: relative; min-height: 92vh; display: flex; align-items: center; overflow: hidden; padding: 0; background: #000; }
+.finale video, .finale .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+.finale::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5,6,12,.85) 0%, rgba(5,6,12,.4) 50%, rgba(5,6,12,.1) 100%), linear-gradient(180deg, var(--ink) 0%, rgba(5,6,12,0) 20%, rgba(5,6,12,0) 80%, var(--ink) 100%); }
+.finale .wrap { z-index: 2; width: 100%; }
+.finale h2.disp { font-size: clamp(64px, 10vw, 190px); }
+.finale .tag { font-size: clamp(26px, 3vw, 48px); color: var(--cyan); margin: 20px 0 34px; }
 
-@media (max-width: 1100px) {
-  .organs { grid-template-columns: repeat(2, 1fr); }
-  .cells { grid-template-columns: repeat(3, 1fr); }
-  .facts { grid-template-columns: repeat(2, 1fr); }
+footer { border-top: 1px solid var(--line); padding: 46px 0 100px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-end; }
+footer .wm { height: 22px; width: auto; opacity: .9; }
+footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
+footer .links a:hover { color: #fff; }
+
+/* Zellspur-Ebene über allem */
+#fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
+
+/* ---------- Schmal ---------- */
+@media (max-width: 1180px) {
+  .tabs { display: none; }
+  .top > .btn { margin-left: auto; }
+  .issue .grid { grid-template-columns: 1fr 1fr; }
+  .issue .specimen { grid-column: 1 / -1; order: -1; }
+  .file .cols { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 800px) {
-  .two, .pillars, .road { grid-template-columns: 1fr; }
-  nav .links a:not(.steam) { display: none; }
-  .hero::after { background: linear-gradient(0deg, rgba(4,6,12,.95) 0%, rgba(4,6,12,.5) 55%, rgba(4,6,12,.2) 100%); }
+@media (max-width: 900px) {
+  :root { --nav: 60px; }
+  .engine .grid, .map .grid, .road, .pillars { grid-template-columns: 1fr; }
+  .hud-time, .hud-att { display: none; }
+  .reel { left: var(--m); right: var(--m); width: auto; bottom: 20px; }
+  .hero .brandblock { bottom: 96px; }
+  .scrollcue { display: none; }
+  .body { max-width: 480px; }
+  .facts { grid-template-columns: 1fr; }
+  .hud-speed, .hud-sector { display: none; }
+  .heal .cap { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 560px) {
+  .issue .grid, .file .cols { grid-template-columns: 1fr; }
+  .top { gap: 14px; }
+  .top > .btn { padding: 0 14px; }
+  .brand img.wm { display: none; }
+  .hero .caps { font-size: 11px; margin-bottom: 22px; }
+  .btn { height: 52px; padding: 0 20px; font-size: 12px; }
+  .hud-lv .lab i { width: 18px; }
+  .trap { aspect-ratio: 4 / 3.4; }
+  .trap .th .dash { display: block; height: 0; overflow: hidden; }
+  .otabs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (hover: none), (pointer: coarse) { .hud-speed, .hud-sector { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  [data-rv] { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<nav>
-  <a class="brand label" href="#top"><img src="assets/icon-64.png" alt="" width="34" height="34"><span>QUICKMOUSE</span></a>
-  <div class="links label">
-    <a href="#journey">Organs</a>
-    <a href="#cell">Your cell</a>
-    <a href="#roadmap">Roadmap</a>
-    <a class="steam cyan" href="https://store.steampowered.com/app/5768840/" rel="noopener">Steam</a>
+<header class="top" id="topbar">
+  <a class="brand" href="#top" aria-label="QUICKMOUSE, to the top">
+    <img class="sig" src="assets/signet-96.png" alt="" width="38" height="38">
+    <img class="wm" src="assets/wordmark-1l.svg" alt="QUICKMOUSE" width="123" height="17">
+  </a>
+  <div class="hud-speed" aria-hidden="true">
+    <span class="num v" id="hudV">0</span>
+    <div class="meter"><span class="lab">px/s <span class="top-v" id="hudTop"></span></span><div class="bar"><b id="hudBar"></b><u></u></div></div>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <picture>
-    <source srcset="assets/hero-2560.webp 2560w, assets/hero-1600.webp 1600w" type="image/webp" sizes="100vw">
-    <img src="assets/hero-1600.jpg" alt="A cyan killer cell races through a glowing blood vessel">
-  </picture>
-  <div class="wrap">
-    <div class="label cyan">Immune response · Precision racing for the mouse</div>
-    <h1 class="display">Quick<br>Mouse</h1>
-    <div class="tag light">Not on the list.</div>
-    <p class="sub">You are a killer cell with no papers. Your mouse is the vehicle. Race through eight organs of a living body and catch every invader with a single clean contact.</p>
-    <div class="ctas">
-      <a class="cta label" href="https://store.steampowered.com/app/5768840/" rel="noopener" style="color:#fff">Wishlist on Steam →</a>
-      <a class="cta ghost label" href="#roadmap" style="color:#fff">Roadmap</a>
-    </div>
-  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#engine" data-sec="engine">Engine</a>
+    <a href="#organs" data-sec="organs">Map</a>
+    <a href="#cell" data-sec="cell">Cell</a>
+    <a href="#file" data-sec="file">Record<sup id="tabRec">0/31</sup></a>
+    <a href="#roadmap" data-sec="roadmap">Roadmap</a>
+  </nav>
+  <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist <span class="ar">→</span></a>
 </header>
 
-<section id="premise">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <div class="label cyan">The premise</div>
-        <h2 class="display">Something got<br>into the body.</h2>
-        <hr class="rule">
-        <p>You are the cell that goes after it: a killer T cell without clearance, without a name, without papers. The immune system does not quite trust you. The invader trusts you even less.</p>
-        <p>QUICKMOUSE is a precision racer with no car and no keyboard. The cursor is the vehicle, your hand is the engine, speed is measured in pixels per second. Every test ends with one contact.</p>
-      </div>
-      <img src="assets/cell-800.png" alt="The killer cell: a cyan membrane around the cursor" width="800" height="800" loading="lazy">
-    </div>
-    <div class="pillars">
-      <div><div class="label">01</div><h3 class="display">The cursor is the vehicle</h3><p>No keys, no buttons. Every line is drawn by your hand, at the speed your hand can hold.</p></div>
-      <div><div class="label">02</div><h3 class="display">One contact. No mercy.</h3><p>Invaders flee, hide in the tissue and strike back. Touch the wall and you are back at the start in a third of a second.</p></div>
-      <div><div class="label">03</div><h3 class="display">Healing you can see</h3><p>Every catch sends a wave in your colour through the infected tissue. Progress is a body getting better.</p></div>
+<nav class="hud-sector" aria-label="Sector">
+  <div class="ticks" id="ticks">
+    <a href="#top" data-sec="top" aria-label="Live footage"><span>00</span></a>
+    <a href="#engine" data-sec="engine" aria-label="The engine"><span>01</span></a>
+    <a href="#organs" data-sec="organs" aria-label="The map"><span>02</span></a>
+    <a href="#heal" data-sec="heal" aria-label="Neutralized"><span>03</span></a>
+    <a href="#cell" data-sec="cell" aria-label="Cell issue"><span>04</span></a>
+    <a href="#file" data-sec="file" aria-label="Personnel file"><span>05</span></a>
+    <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>06</span></a>
+  </div>
+  <div class="lab">Sector <span class="nm" id="secName">Live footage</span></div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="lab cy">Personnel file · new entry</div>
+  <div class="t" id="toastT">First contact.</div>
+  <div class="lab" id="toastL">Catch one invader.</div>
+</div>
+
+<!-- ============ BÜHNE ============ -->
+<section class="hero" id="top" data-sec-name="Live footage">
+  <img class="poster" src="assets/video/hero-poster.webp" alt="" aria-hidden="true">
+  <video id="heroVid" muted playsinline loop preload="auto" aria-label="In-engine footage from all eight organs"></video>
+  <div class="flash" id="heroFlash"></div>
+  <div class="shade"></div>
+
+  <div class="hud-lv" aria-hidden="true">
+    <div class="lab"><span class="cy" id="lvOrgan">02 BLOODSTREAM</span><i></i><span id="lvTest">TEST 02</span></div>
+    <div class="nm lt" id="lvName">Peristalsis</div>
+  </div>
+  <div class="hud-time" aria-hidden="true">
+    <div class="num" id="lvTime">0.00</div>
+    <div class="lab" id="lvGold">Gold 6.50</div>
+  </div>
+  <div class="hud-att" aria-hidden="true">
+    <div class="lab">Attempt</div>
+    <div class="num">1</div>
+  </div>
+
+  <div class="brandblock">
+    <div class="lab cy">Immune response · Precision racing for the mouse</div>
+    <h1><img src="assets/wordmark-2l.svg" alt="QUICKMOUSE" width="640" height="380"></h1>
+    <div class="tag lt">Not on the list.</div>
+    <div class="rule"></div>
+    <p class="caps">Killer cell. No papers.<br>Invaders run. Catch them.</p>
+    <div class="ctas">
+      <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist on Steam <span class="ar">→</span></a>
+      <a class="btn ghost cm" href="#engine">Try the membrane <span class="ar">↓</span></a>
     </div>
   </div>
-</section>
 
-<section id="journey">
-  <div class="wrap">
-    <div class="label cyan">The journey · 8 organs · 26 tests</div>
-    <h2 class="display">Eight organs.<br>Eight rules.</h2>
-    <div class="organs">
-      <article class="organ"><img src="assets/organ-thymus.webp" alt="Thymus" loading="lazy"><div class="txt"><div class="label no">01</div><h3 class="display">Thymus</h3><div class="verb light">Know your own.</div><p>The school of killer cells. Catch the marked target. Never touch the body's own cells.</p></div></article>
-      <article class="organ"><img src="assets/organ-bloodstream.webp" alt="Bloodstream" loading="lazy"><div class="txt"><div class="label no">02</div><h3 class="display">Bloodstream</h3><div class="verb light">The vessels beat.</div><p>Vessels contract with the pulse. Membranes only tear at speed. A bacterium lashes its flagellum.</p></div></article>
-      <article class="organ"><img src="assets/organ-lung.webp" alt="Lung" loading="lazy"><div class="txt"><div class="label no">03</div><h3 class="display">Lung</h3><div class="verb light">Every breath moves you.</div><p>The airflow carries you in and out of the alveoli. A fungus drifts spore walls into your path.</p></div></article>
-      <article class="organ"><img src="assets/organ-mucosa.webp" alt="Mucosa" loading="lazy"><div class="txt"><div class="label no">04</div><h3 class="display">Mucosa</h3><div class="verb light">Pick your slime.</div><p>Mucus is thick, the worm is fast in it. The short, slow line or the long, free one.</p></div></article>
-      <article class="organ"><img src="assets/organ-nerve.webp" alt="Nerve" loading="lazy"><div class="txt"><div class="label no">05</div><h3 class="display">Nerve</h3><div class="verb light">Keep pace.</div><p>Gates at the nodes open only while the signal passes. A virus rides it ahead of you.</p></div></article>
-      <article class="organ"><img src="assets/organ-cortex.webp" alt="Cortex" loading="lazy"><div class="txt"><div class="label no">06</div><h3 class="display">Cortex</h3><div class="verb light">Remember the dark.</div><p>You only see what fires. Brain waves light the maze for a moment. A prion eats holes behind it.</p></div></article>
-      <article class="organ"><img src="assets/organ-lymph.webp" alt="Lymph node" loading="lazy"><div class="txt"><div class="label no">07</div><h3 class="display">Lymph</h3><div class="verb light">Multiply.</div><p>Get activated, divide, and steer six clones through narrow gaps. Every clone can catch.</p></div></article>
-      <article class="organ"><img src="assets/organ-heart.webp" alt="Heart" loading="lazy"><div class="txt"><div class="label no">08</div><h3 class="display">Heart</h3><div class="verb light">Ride the pump.</div><p>Four chambers, four valves, one rhythm. The systole throws you through. PATIENT ZERO is waiting.</p></div></article>
-    </div>
+  <div class="reel">
+    <div class="lab"><span class="live">In-engine footage</span><span>8 organs</span></div>
+    <div class="segs" id="segs"></div>
   </div>
+  <a class="scrollcue" href="#engine" aria-label="Scroll down"><i></i></a>
 </section>
 
-<div class="bleed">
-  <img src="assets/heal-2400.webp" alt="A cyan healing wave rolls through infected tissue after the catch" loading="lazy">
-  <div class="cap">
-    <div class="label cyan">After the catch</div>
-    <h2 class="display">Neutralized.</h2>
-    <p>The camera stays on the infected patch, and a wave in your colour heals it. In the heart, the whole organ beats free.</p>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>One contact.</span><em>✦</em><span class="o">No mercy.</span><em>✦</em><span class="c">Not on the list.</span><em>✦</em><span>The cursor is the vehicle.</span><em>✦</em><span class="o">240 Hz.</span><em>✦</em><span>Eight organs.</span><em>✦</em>
+    <span>One contact.</span><em>✦</em><span class="o">No mercy.</span><em>✦</em><span class="c">Not on the list.</span><em>✦</em><span>The cursor is the vehicle.</span><em>✦</em><span class="o">240 Hz.</span><em>✦</em><span>Eight organs.</span><em>✦</em>
   </div>
 </div>
 
-<section id="cell">
+<!-- ============ 01 MOTOR ============ -->
+<section class="engine" id="engine" data-sec-name="The engine">
   <div class="wrap">
-    <div class="label cyan">The personnel file</div>
-    <h2 class="display">Earn your papers.</h2>
-    <div class="two" style="margin-top:28px">
-      <p>Thirty-one entries in your file, from FIRST CONTACT. to EXEMPLARY FILE. Every organ you clear issues a new immune cell to drive, with trails and tints to match. Cosmetic only. Same hitbox.</p>
-      <p class="label">Gold and silver times for every test · ghosts of your best line · replays of every attempt · deterministic simulation at 240&nbsp;Hz</p>
+    <div class="shead" data-rv><span class="lab cy">01</span><span class="lab">The engine</span><i></i><span class="lab">Precision racing</span></div>
+    <div class="grid">
+      <div>
+        <h2 class="disp" data-rv>Your hand<br>is the<br>engine.</h2>
+        <p class="big" data-rv="2">No car. No keys. <b>The cursor is the vehicle</b>, speed is measured in pixels per second, and every test ends with one contact.</p>
+        <p class="big" data-rv="3">Some membranes only tear at speed. Try one: <b>leave the pad, rip through at 1500&nbsp;px/s, catch the invader.</b></p>
+        <div class="legend lab" data-rv="4"><span class="cy">You</span><span class="tx">Invader</span><span class="go">Warning</span></div>
+      </div>
+      <div class="trap cm" id="trap" data-rv="2">
+        <div class="bg"></div>
+        <canvas id="trapCv"></canvas>
+        <div class="th">
+          <div><div class="lab"><span class="cy">00 Website</span><span class="dash"> —— </span>Test 01</div><div class="nm lt">Membrane</div></div>
+          <div class="tm"><div class="num" id="trTime">0.00</div><div class="lab">Gold 1.20</div></div>
+          <div class="at"><div class="lab">Attempt</div><div class="num" id="trAtt">1</div></div>
+        </div>
+        <div class="msg lab" id="trMsg">Hover the pad to start</div>
+        <div class="stamp" id="trStamp"></div>
+      </div>
     </div>
-    <div class="cells">
-      <figure><img src="assets/cell-killer.webp" alt="" loading="lazy"><figcaption class="label">Killer T cell</figcaption></figure>
-      <figure><img src="assets/cell-helper.webp" alt="" loading="lazy"><figcaption class="label">Helper T cell</figcaption></figure>
-      <figure><img src="assets/cell-neutrophil.webp" alt="" loading="lazy"><figcaption class="label">Neutrophil</figcaption></figure>
-      <figure><img src="assets/cell-macrophage.webp" alt="" loading="lazy"><figcaption class="label">Macrophage</figcaption></figure>
-      <figure><img src="assets/cell-eosinophil.webp" alt="" loading="lazy"><figcaption class="label">Eosinophil</figcaption></figure>
-      <figure><img src="assets/cell-nk.webp" alt="" loading="lazy"><figcaption class="label">NK cell</figcaption></figure>
-      <figure><img src="assets/cell-microglia.webp" alt="" loading="lazy"><figcaption class="label">Microglia</figcaption></figure>
-      <figure><img src="assets/cell-bcell.webp" alt="" loading="lazy"><figcaption class="label">B cell</figcaption></figure>
-      <figure><img src="assets/cell-memory.webp" alt="" loading="lazy"><figcaption class="label">Memory T cell</figcaption></figure>
-    </div>
-    <div class="facts">
-      <div><div class="n">8</div><div class="label">Organs</div></div>
-      <div><div class="n">26</div><div class="label">Tests</div></div>
-      <div><div class="n">31</div><div class="label">File entries</div></div>
-      <div><div class="n">1</div><div class="label">Contact each</div></div>
+    <div class="pillars">
+      <article class="pillar cm" data-rv><span class="lab cy">01</span><span class="lab k">Input</span><h3 class="disp">The cursor is the vehicle</h3><p>No buttons. Every line is drawn by your hand, at the speed your hand can hold. Raw input, 240&nbsp;Hz simulation, no assist.</p></article>
+      <article class="pillar cm" data-rv="2"><span class="lab cy">02</span><span class="lab k">Rule</span><h3 class="disp">One contact. No mercy.</h3><p>Invaders flee, hide in the tissue and strike back. Touch the wall and you are back at the start in a third of a second.</p></article>
+      <article class="pillar cm" data-rv="3"><span class="lab cy">03</span><span class="lab k">Reward</span><h3 class="disp">Healing you can see</h3><p>Every catch sends a wave in your colour through the infected tissue. Progress is a body getting better.</p></article>
     </div>
   </div>
 </section>
 
-<section id="roadmap">
+<!-- ============ 02 KÖRPERKARTE ============ -->
+<section class="map" id="organs" data-sec-name="The map">
   <div class="wrap">
-    <div class="label cyan">In development</div>
-    <h2 class="display">Roadmap.</h2>
+    <div class="shead" data-rv><span class="lab cy">02</span><span class="lab">The map</span><i></i><span class="lab">8 organs · 26 tests</span></div>
+    <h2 class="disp" data-rv>Eight organs.<br>Eight rules.</h2>
+    <div class="grid">
+      <div class="body" id="body" data-rv="2">
+        <img class="on" src="assets/map/organ-0.webp" alt="" width="950" height="1250">
+        <img src="assets/map/organ-1.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-2.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-3.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-4.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-5.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-6.webp" alt="" width="950" height="1250" loading="lazy">
+        <img src="assets/map/organ-7.webp" alt="" width="950" height="1250" loading="lazy">
+      </div>
+      <div class="panel" id="panel" data-rv="3">
+        <div class="row1"><span class="lab cy" id="oNo">Organ 01</span><i></i><span class="lab" id="oSpace">Lobules</span></div>
+        <h3 class="disp" id="oName" aria-live="polite">Thymus</h3>
+        <div class="verb lt" id="oVerb">Know your own.</div>
+        <div class="preview cm">
+          <video id="oVid" muted playsinline loop preload="none"></video>
+          <div class="wipe" id="oWipe"></div>
+          <div class="frame cm"></div>
+          <span class="chip lab"><span class="cy">● </span>Live</span>
+          <span class="chip r lab" id="oInvChip">Invader</span>
+        </div>
+        <div class="facts">
+          <dl>
+            <dt class="lab">Invader</dt><dd class="tx" id="oInv">Test target</dd>
+            <dt class="lab">Threat</dt><dd><div class="threat" id="oThreat"></div></dd>
+            <dt class="lab">Rule</dt><dd id="oRule">Know your own.</dd>
+          </dl>
+          <ol class="tests" id="oTests"></ol>
+        </div>
+        <p class="desc" id="oDesc"></p>
+        <div class="otabs" id="otabs" role="tablist" aria-label="Organs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 HEILUNG ============ -->
+<section class="heal" id="heal" data-sec-name="Neutralized">
+  <video id="healVid" muted playsinline loop preload="none" poster="assets/video/heal-poster.webp" aria-label="A cyan healing wave rolls through infected tissue after the catch"></video>
+  <div class="cap">
+    <div>
+      <div class="lab cy" data-rv>03 · After the catch</div>
+      <h2 class="disp" data-rv="2">Neutralized.</h2>
+    </div>
+    <p data-rv="3">The camera stays on the infected patch, and a wave in your colour heals it. In the heart, the whole organ beats free.</p>
+  </div>
+</section>
+
+<!-- ============ 04 ZELLE ============ -->
+<section class="issue" id="cell" data-sec-name="Cell issue">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Cell issue</span><i></i><span class="lab">Cosmetic only · same hitbox</span></div>
+    <h2 class="disp" data-rv>Earn your<br>papers.</h2>
+    <div class="grid">
+      <div class="col" data-rv="2">
+        <h4 class="lab">Type</h4>
+        <ul class="olist" id="lType"></ul>
+      </div>
+      <div class="specimen" data-rv="2">
+        <div class="ring"><img id="spImg" src="assets/cell-killer.webp" alt="" width="340" height="340"></div>
+        <div class="lab cy">Specimen</div>
+        <div class="nm disp" id="spName">Killer T cell</div>
+        <div class="bio lt" id="spBio">CD8. Checks papers. Kills.</div>
+        <div class="lab needs" id="spNeeds"><span class="cy">Issued.</span></div>
+      </div>
+      <div class="col" data-rv="3">
+        <h4 class="lab">Trail <span class="cy">· tries on your cursor</span></h4>
+        <ul class="olist" id="lTrail"></ul>
+        <h4 class="lab">Tint <span class="cy">· tints this page</span></h4>
+        <ul class="olist" id="lTint"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 AKTE ============ -->
+<section class="file" id="file" data-sec-name="Personnel file">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="lab cy">05</span><span class="lab">Personnel file</span><i></i><span class="lab">31 entries</span></div>
+    <div class="head">
+      <h2 class="disp" data-rv><span id="recN">0</span>/31<br>on record.</h2>
+      <div class="stats" data-rv="2">
+        <div><div class="lab">Caught</div><div class="num" id="stC">0</div></div>
+        <div><div class="lab">Deaths</div><div class="num" id="stD">0</div></div>
+        <div><div class="lab">Top speed</div><div class="num"><span id="stS">0</span> <span class="lab">px/s</span></div></div>
+      </div>
+    </div>
+    <p class="note" data-rv="2">Three entries can be filed right here, on this page. <span class="cy">Look for the marker.</span> The rest is waiting in the body.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<!-- ============ 06 EINSATZPLAN ============ -->
+<section class="roadmap" id="roadmap" data-sec-name="Roadmap">
+  <div class="wrap">
+    <div class="shead" data-rv><span class="lab cy">06</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
+    <h2 class="disp" data-rv>Mission log.</h2>
     <div class="road">
-      <div class="now">
-        <div class="label cyan">Now · playable</div>
-        <h3 class="display">The body</h3>
+      <div class="phase now cm" data-rv>
+        <div class="st lab"><span class="dot cy">Online</span><span>Now · playable</span></div>
+        <h3 class="disp">The body</h3>
+        <div class="pg"><b data-w="100%"></b></div>
         <ul>
           <li>Eight organs, 26 tests, one contact each</li>
           <li>Healing waves and the heart finale</li>
@@ -257,9 +635,10 @@ footer a { text-decoration: none; }
           <li>Nine immune cells, trails and tints</li>
         </ul>
       </div>
-      <div>
-        <div class="label">Next</div>
-        <h3 class="display">Closed alpha</h3>
+      <div class="phase cm" data-rv="2">
+        <div class="st lab"><span class="dot go">Next</span><span>Testing</span></div>
+        <h3 class="disp">Closed alpha</h3>
+        <div class="pg"><b data-w="18%"></b></div>
         <ul>
           <li>Closed alpha on Steam<small>Keys for testers</small></li>
           <li>Steam achievements, leaderboards, cloud saves</li>
@@ -267,9 +646,10 @@ footer a { text-decoration: none; }
           <li>More tests per organ</li>
         </ul>
       </div>
-      <div>
-        <div class="label">Later</div>
-        <h3 class="display">Versus</h3>
+      <div class="phase cm" data-rv="3">
+        <div class="st lab"><span class="dot">Later</span><span>Classified</span></div>
+        <h3 class="disp">Versus</h3>
+        <div class="pg"><b data-w="4%"></b></div>
         <ul>
           <li>Online race for two<small>Two mirrored halves of one organ, one invader in the middle</small></li>
           <li>Sabotage<small>Every checkpoint you pass throws an obstacle into your rival's half</small></li>
@@ -281,19 +661,571 @@ footer a { text-decoration: none; }
   </div>
 </section>
 
+<!-- ============ SCHLUSS ============ -->
+<section class="finale" id="finale" data-sec-name="Patient zero">
+  <img class="poster" src="assets/video/finale-poster.webp" alt="" aria-hidden="true" loading="lazy">
+  <video id="finVid" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <div class="wrap">
+    <div class="lab cy" data-rv>08 Heart —— Test 03</div>
+    <h2 class="disp" data-rv="2">Patient zero<br>is waiting.</h2>
+    <div class="tag lt" data-rv="3">Not on the list.</div>
+    <div class="ctas" data-rv="4">
+      <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist on Steam <span class="ar">→</span></a>
+      <a class="btn ghost cm" href="#top">Back to the start <span class="ar">↑</span></a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div>
-      <div class="display" style="font-size:56px;color:#fff">Quick<br>Mouse</div>
-      <div class="light" style="color:var(--cyan);font-size:22px;margin-top:10px">Not on the list.</div>
+      <img class="wm" src="assets/wordmark-1l.svg" alt="QUICKMOUSE" width="159" height="22">
+      <div class="lab" style="margin-top:12px">© 2026 QUICKMOUSE · Immune response · Precision racing</div>
     </div>
-    <div class="label" style="text-align:right">
-      <a class="cyan" href="https://store.steampowered.com/app/5768840/" rel="noopener" style="color:var(--cyan)">Wishlist on Steam</a><br>
-      <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>
-      © 2026 QUICKMOUSE
+    <div class="links lab">
+      <a class="cy" href="https://store.steampowered.com/app/5768840/" rel="noopener">Steam</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </div>
   </div>
 </footer>
 
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+if (FINE && !RM) document.documentElement.classList.add("cell");
+
+/* ================= Daten ================= */
+// Schnitte der Bühnen-Montage: s = Start im Video, o = Organ, Test, Name, Gold, lt = Levelzeit am Schnitt, heal = Heilungsbild
+const CUTS = [{"s":0.0,"o":0,"test":"02","name":"Classmates","gold":"5.60","lt":2.5,"fin":3.84},{"s":1.867,"o":1,"test":"02","name":"Peristalsis","gold":"6.50","lt":1.583,"fin":5.63},{"s":3.867,"o":2,"test":"03","name":"Spore season","gold":"12.50","lt":7.967,"fin":8.88},{"s":5.7,"o":3,"test":"02","name":"Villus forest","gold":"11.20","lt":1.0,"fin":8.45},{"s":7.7,"o":4,"test":"01","name":"First signal","gold":"9.40","lt":4.167,"fin":6.51},{"s":9.7,"o":5,"test":"02","name":"Sponge","gold":"6.70","lt":1.0,"fin":4.6},{"s":11.867,"o":6,"test":"03","name":"Outlaw","gold":"6.40","lt":0.667,"fin":4.61},{"s":13.867,"o":7,"test":"03","name":"Patient zero","gold":"7.80","lt":1.0,"fin":5.34}];
+const ORG = [
+  { n: "Thymus", verb: "Know your own.", inv: "Test target", space: "Lobules", threat: 1, rule: "Catch the marked target. Never the body's own cells.",
+    tests: [["Orientation", "4.70"], ["Classmates", "5.60"], ["Mimicry", "7.40"]],
+    desc: "The school of killer cells. Every passing cell looks like a target. Only one is.", clip: "thymus", hot: [20.5, 44.6, 92] },
+  { n: "Bloodstream", verb: "The vessels beat.", inv: "Bacterium", space: "Vessels over depth", threat: 2, rule: "Membranes only tear at speed.",
+    tests: [["Intake", "7.10"], ["Peristalsis", "6.50"], ["Immune response", "5.70"], ["Venous return", "6.90"]],
+    desc: "Vessels contract with the pulse. A bacterium lashes its flagellum and spits toxin into your line.", clip: "bloodstream", hot: [71.4, 50, 99] },
+  { n: "Lung", verb: "Every breath moves you.", inv: "Fungus", space: "Branches, alveoli", threat: 3, rule: "The airflow carries you in and out.",
+    tests: [["First breath", "8.60"], ["Alveolar sacs", "3.70"], ["Spore season", "12.50"]],
+    desc: "Breathe with it. The fungus drifts spore walls into your path on every exhale.", clip: "lung", hot: [25.6, 2, 38.5] },
+  { n: "Mucosa", verb: "Pick your slime.", inv: "Worm", space: "Folds, villus forests", threat: 4, rule: "Mucus is thick. The worm is not.",
+    tests: [["Thick and thin", "5.80"], ["Villus forest", "11.20"], ["Acid bath", "6.60"]],
+    desc: "The short, slow line through the slime or the long, free one around it. Your call, every time.", clip: "mucosa", hot: [38.7, 44.6, 92] },
+  { n: "Nerve", verb: "Keep pace.", inv: "Virus", space: "Cells, forks, synapses", threat: 5, rule: "Gates open only while the signal passes.",
+    tests: [["First signal", "9.40"], ["Saltatory", "4.10"], ["Relay", "8.10"]],
+    desc: "A virus rides the action potential ahead of you. Run with the signal or wait for the next one.", clip: "nerve", hot: [38, 0, 22.5] },
+  { n: "Cortex", verb: "Remember the dark.", inv: "Prion", space: "A maze of sulci", threat: 6, rule: "You only see what fires.",
+    tests: [["Grey matter", "4.90"], ["Sponge", "6.70"], ["Plasticity", "6.60"], ["Misfold", "7.20"]],
+    desc: "Brain waves light the maze for a moment. Then it is dark again, and the prion eats holes behind it.", clip: "cortex", hot: [3.5, 44.6, 92] },
+  { n: "Lymph", verb: "Multiply.", inv: "Outlaw clone", space: "Sinus between follicles", threat: 7, rule: "Every clone can catch.",
+    tests: [["Clonal expansion", "6.70"], ["Mind the gaps", "5.10"], ["Outlaw", "6.40"]],
+    desc: "Get activated, divide, and steer six clones through narrow gaps. The outlaw divides too.", clip: "lymph", hot: [16.3, 0, 41] },
+  { n: "Heart", verb: "Ride the pump.", inv: "Patient zero", space: "Four chambers, four valves", threat: 8, rule: "The systole throws you through.",
+    tests: [["Sinus rhythm", "4.90"], ["Fibrillation", "5.10"], ["Patient zero", "7.80"]],
+    desc: "Four chambers, one rhythm. Ride the contraction through the valves. Patient zero is waiting at the centre.", clip: "heart", hot: [27.5, 48, 90] },
+];
+const CELLS = [
+  ["killer", "Killer T cell", "", "CD8. Checks papers. Kills."],
+  ["helper", "Helper T cell", "Thymus passed.", "CD4. Trained in thymus."],
+  ["neutrophil", "Neutrophil", "Bloodstream passed.", "First on scene."],
+  ["macrophage", "Macrophage", "Lung passed.", "Alveolar. Eats everything."],
+  ["eosinophil", "Eosinophil", "Mucosa passed.", "Worm specialist. Big granules."],
+  ["nk", "NK cell", "Nerve passed.", "Natural killer. No papers."],
+  ["microglia", "Microglia", "Cortex passed.", "Brain resident. Always probing."],
+  ["bcell", "B cell", "Lymph passed.", "Armed with antibodies."],
+  ["memory", "Memory T cell", "Heart passed.", "Has seen it all."],
+];
+const TRAILS = [["none", "None", ""], ["cytokine", "Cytokines", "First contact."], ["pulse", "Signal", "No paperwork."],
+  ["ribbon", "Cytoplasm", "Excessive speed."], ["antibody", "Antibodies", "Lymph commended."]];
+const TINTS = [["cyan", "Cyan", "", [115, 255, 255]], ["ice", "Ice", "Lung commended.", [184, 236, 255]],
+  ["deep", "Deep", "Mucosa commended.", [80, 176, 255]], ["pearl", "Pearl", "Exemplary file.", [236, 242, 255]]];
+const FILE = {
+  Journey: [["Certified self.", "Thymus passed."], ["In circulation.", "Bloodstream passed."], ["Airway cleared.", "Lung passed."], ["Barrier held.", "Mucosa passed."],
+    ["Signal restored.", "Nerve passed."], ["Memory intact.", "Cortex passed."], ["Node secured.", "Lymph passed."], ["Case closed.", "Heart passed."]],
+  Commendations: [["Thymus commended.", "All tests gold."], ["Bloodstream commended.", "All tests gold."], ["Lung commended.", "All tests gold."],
+    ["Mucosa commended.", "All tests gold."], ["Nerve commended.", "All tests gold."], ["Cortex commended.", "All tests gold."],
+    ["Lymph commended.", "All tests gold."], ["Heart commended.", "All tests gold."], ["Exemplary file.", "Every test gold."]],
+  Conduct: [["No false positives.", "Mimicry. No self harm."], ["Not poisoned.", "Immune response. No toxin."], ["Clean air.", "Spore season. No spores."],
+    ["Not digested.", "Acid bath. No acid."], ["Saltatory conduction.", "Saltatory. No closed channel."], ["Properly folded.", "Misfold. No vacuole."],
+    ["Full squad.", "Win with six clones."], ["Uncrushed.", "Patient zero. No crush."]],
+  Casework: [["First contact.", "Catch one invader.", "contact"], ["No paperwork.", "Pass on first attempt.", "first"], ["Excessive speed.", "Reach 2500 px/s.", "speed"],
+    ["Caseload.", "50 invaders caught."], ["Repeat offender.", "20 deaths, one test."], ["Persistent offender.", "100 deaths filed."]],
+};
+
+/* ================= Zustand (nur im Speicher, nichts wird gespeichert) ================= */
+const ST = { caught: 0, deaths: 0, top: 0, got: new Set(), trail: "ribbon", tint: [115, 255, 255] };
+const fmt = (v) => Math.round(v).toLocaleString("en-US");
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+/* ================= Tempo der Maus (wie im HUD) ================= */
+const P = { x: -999, y: -999, v: 0, last: 0, dir: [1, 0], inside: false, samples: [] };
+addEventListener("pointermove", (e) => {
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  // Nach Pause oder Wiedereintritt neu ansetzen: der Sprung von außen ins Fenster ist kein Tempo
+  const prev = P.samples[P.samples.length - 1];
+  if (!P.inside || !prev || e.timeStamp - prev[2] > 120) { P.samples = []; P.v = 0; }
+  for (const ev of (evs.length ? evs : [e])) P.samples.push([ev.clientX, ev.clientY, ev.timeStamp]);
+  const now = P.samples[P.samples.length - 1][2];
+  while (P.samples.length > 2 && now - P.samples[0][2] > 70) P.samples.shift();
+  const a = P.samples[0], b = P.samples[P.samples.length - 1], dt = b[2] - a[2];
+  if (dt > 4 && P.samples.length > 1) {
+    let d = 0;
+    for (let i = 1; i < P.samples.length; i++) d += Math.hypot(P.samples[i][0] - P.samples[i - 1][0], P.samples[i][1] - P.samples[i - 1][1]);
+    P.v = d / dt * 1000;
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+    if (l > 2) P.dir = [dx / l, dy / l];
+  }
+  P.x = e.clientX; P.y = e.clientY; P.last = performance.now(); P.inside = true;
+  if (e.pointerType === "mouse" && P.v > ST.top) { ST.top = P.v; if (P.v >= 2500) award("speed"); }
+}, { passive: true });
+document.documentElement.addEventListener("pointerleave", () => { P.inside = false; });
+addEventListener("blur", () => { P.inside = false; });
+
+const hudV = $("#hudV"), hudBar = $("#hudBar"), hudTop = $("#hudTop"), stS = $("#stS");
+let shownV = 0, lastTop = -1;
+function hudTick(now) {
+  if (now - P.last > 90) P.v *= 0.82;
+  shownV += (P.v - shownV) * 0.35;
+  hudV.textContent = fmt(shownV);
+  hudBar.style.width = clamp(shownV / 4000, 0, 1) * 100 + "%";
+  if (ST.top !== lastTop) { lastTop = ST.top; hudTop.textContent = ST.top > 0 ? "· top " + fmt(ST.top) : ""; stS.textContent = fmt(ST.top); }
+}
+
+/* ================= Zelle am Cursor: Membran und Spur ================= */
+const fx = $("#fx"), g = fx.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; fx.width = W * DPR; fx.height = H * DPR; }
+size(); addEventListener("resize", size);
+const hist = [], motes = [];
+let hot = 0, hotT = 0, fxDirty = true;
+document.addEventListener("pointerover", (e) => { hotT = e.target.closest && e.target.closest("a,button") ? 1 : 0; });
+function drawCell(now) {
+  if (!FINE || RM) return;
+  const idle = now - P.last;
+  if (P.inside && idle < 1500) hist.push([P.x, P.y, now]);
+  while (hist.length && now - hist[0][2] > 340) hist.shift();
+  if (!fxDirty && !hist.length && !motes.length && (!P.inside || idle > 2500)) return;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.clearRect(0, 0, W, H);
+  fxDirty = false;
+  const c = ST.tint, tr = ST.trail;
+  if (hist.length > 2 && tr !== "none") {
+    if (tr === "ribbon") {
+      g.lineCap = "round";
+      for (let i = 1; i < hist.length; i++) {
+        const a = hist[i - 1], b = hist[i], k = i / hist.length;
+        g.strokeStyle = rgba(c, 0.55 * k); g.lineWidth = 1 + 9 * k * k;
+        g.beginPath(); g.moveTo(a[0] + 9, a[1] + 9); g.lineTo(b[0] + 9, b[1] + 9); g.stroke();
+      }
+    } else if (tr === "pulse") {
+      g.setLineDash([6, 8]); g.lineDashOffset = -now / 20; g.lineWidth = 1.6; g.strokeStyle = rgba(c, 0.8);
+      g.beginPath(); hist.forEach((p, i) => i ? g.lineTo(p[0] + 9, p[1] + 9) : g.moveTo(p[0] + 9, p[1] + 9)); g.stroke(); g.setLineDash([]);
+    } else if (tr === "cytokine") {
+      if (P.v > 200) motes.push({ x: P.x + 9 + (Math.random() - .5) * 10, y: P.y + 9 + (Math.random() - .5) * 10, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 40, t: now });
+    } else if (tr === "antibody") {
+      for (let i = 2; i < hist.length; i += 3) {
+        const p = hist[i], q = hist[i - 2], k = i / hist.length, ang = Math.atan2(p[1] - q[1], p[0] - q[0]);
+        g.save(); g.translate(p[0] + 9, p[1] + 9); g.rotate(ang + Math.PI / 2); g.strokeStyle = rgba(c, 0.85 * k); g.lineWidth = 1.3;
+        g.beginPath(); g.moveTo(0, 5); g.lineTo(0, 0); g.lineTo(-4, -4); g.moveTo(0, 0); g.lineTo(4, -4); g.stroke(); g.restore();
+      }
+    }
+  }
+  for (let i = motes.length - 1; i >= 0; i--) {
+    const m = motes[i], a = (now - m.t) / 700;
+    if (a >= 1) { motes.splice(i, 1); continue; }
+    m.x += m.vx / 60; m.y += m.vy / 60;
+    g.fillStyle = rgba(c, 0.8 * (1 - a)); g.beginPath(); g.arc(m.x, m.y, 2.2 * (1 - a) + .6, 0, 6.283); g.fill();
+  }
+  if (!P.inside || idle > 2500) { fxDirty = true; return; }
+  fxDirty = true;
+  // Membran: wabert, zieht hinten nach bei Tempo (wie cell_art.gd)
+  hot += (hotT - hot) * 0.18;
+  const R = 15 + 7 * hot, tail = clamp(P.v / 3200, 0, 1), cx = P.x + 9, cy = P.y + 9, t = now / 1000, d = P.dir;
+  g.beginPath();
+  for (let k = 0; k <= 40; k++) {
+    const an = k / 40 * 6.2832, ux = Math.cos(an), uy = Math.sin(an);
+    const wob = 1 + 0.07 * Math.sin(3 * an + t * 2.1) + 0.05 * Math.sin(5 * an - t * 3.3);
+    const back = Math.max(-(ux * d[0] + uy * d[1]), 0);
+    const x = cx + ux * R * wob - d[0] * (back * back * R * 2.4 + R * .25) * tail;
+    const y = cy + uy * R * wob - d[1] * (back * back * R * 2.4 + R * .25) * tail;
+    k ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.closePath();
+  g.fillStyle = rgba([c[0] * .13 | 0, c[1] * .22 | 0, c[2] * .21 | 0], 0.5);
+  g.fill();
+  g.shadowColor = rgba(c, 0.9); g.shadowBlur = 12 + 8 * hot;
+  g.strokeStyle = rgba(c, 0.95); g.lineWidth = 1.6; g.stroke();
+  g.shadowBlur = 0;
+  g.fillStyle = "rgba(210,245,250,.55)";
+  for (let k = 0; k < 5; k++) {
+    const an = k * 1.2566 + t * .4, rr = R * .6;
+    g.beginPath(); g.arc(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 1.6, 0, 6.283); g.fill();
+  }
+}
+
+/* ================= Bühne: Montage mit Live-HUD ================= */
+const hv = $("#heroVid"), segs = $("#segs");
+const lvOrgan = $("#lvOrgan"), lvTest = $("#lvTest"), lvName = $("#lvName"), lvTime = $("#lvTime"), lvGold = $("#lvGold"), flash = $("#heroFlash");
+let curCut = -1;
+function pickHero() { const w = innerWidth * Math.min(devicePixelRatio || 1, 2); return w > 1700 ? "1920" : w > 1000 ? "1280" : "960"; }
+if (!RM) { hv.src = `assets/video/hero-${pickHero()}.mp4`; hv.play().catch(() => {}); }
+const firstOf = {};
+CUTS.forEach((c, i) => { if (!(c.o in firstOf)) firstOf[c.o] = i; });
+for (let o = 0; o < 8; o++) {
+  const b = document.createElement("button");
+  b.innerHTML = `<span>0${o + 1}</span><b></b>`;
+  b.setAttribute("aria-label", "Show " + ORG[o].n);
+  b.addEventListener("click", () => { if (o in firstOf) { hv.currentTime = CUTS[firstOf[o]].s + 0.02; hv.play().catch(() => {}); } });
+  segs.appendChild(b);
+}
+const segBtns = $$("button", segs);
+function scramble(el, text) {
+  if (RM) { el.textContent = text; return; }
+  const ch = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  clearTimeout(el._scr);
+  let f = 0;
+  const run = () => {
+    f++;
+    let s = "";
+    for (let i = 0; i < text.length; i++) s += i < f * 1.6 || text[i] === " " ? text[i] : ch[(Math.random() * ch.length) | 0];
+    el.textContent = s;
+    if (f * 1.6 < text.length) el._scr = setTimeout(run, 26);
+  };
+  run();
+}
+function heroTick() {
+  if (!CUTS.length || hv.readyState < 2) return;
+  const ct = hv.currentTime;
+  let i = CUTS.length - 1;
+  while (i > 0 && CUTS[i].s > ct) i--;
+  const c = CUTS[i], end = i + 1 < CUTS.length ? CUTS[i + 1].s : (hv.duration || c.s + 3);
+  if (i !== curCut) {
+    curCut = i;
+    scramble(lvOrgan, `0${c.o + 1} ${ORG[c.o].n.toUpperCase()}`);
+    lvTest.textContent = "TEST " + c.test;
+    scramble(lvName, c.name.toUpperCase());
+    lvGold.textContent = "GOLD " + c.gold;
+    lvGold.classList.remove("cy");
+    if (!RM) { flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go"); }
+    segBtns.forEach((b, o) => {
+      const fi = firstOf[o];
+      b.classList.toggle("on", o === c.o);
+      b.classList.toggle("done", fi !== undefined && fi < i && o !== c.o);
+      if (o !== c.o) b.querySelector("b").style.width = "";
+    });
+  }
+  const lt = Math.min(c.lt + (ct - c.s), c.fin);
+  lvTime.textContent = lt.toFixed(2);
+  if (lt >= c.fin && !lvGold.classList.contains("cy")) { lvGold.textContent = "NEUTRALIZED."; lvGold.classList.add("cy"); }
+  segBtns[c.o].querySelector("b").style.width = clamp((ct - c.s) / (end - c.s), 0, 1) * 100 + "%";
+}
+
+/* ================= Sektor-HUD, Kopfleiste, Auftauchen ================= */
+const topbar = $("#topbar"), secName = $("#secName");
+const secs = $$("[data-sec-name]"), tickLinks = $$("#ticks a"), tabLinks = $$(".tabs a");
+let curSec = "";
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+  { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+$$("[data-rv]").forEach((el) => io.observe(el));
+const pgObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.w; pgObs.unobserve(e.target); } }), { threshold: 1 });
+$$(".pg b").forEach((b) => pgObs.observe(b));
+let lastScroll = -1;
+function secTick() {
+  if (scrollY === lastScroll) return;
+  lastScroll = scrollY;
+  topbar.classList.toggle("solid", scrollY > 40);
+  const mid = innerHeight * 0.45;
+  let id = "top", nm = "Live footage";
+  for (const s of secs) { if (s.getBoundingClientRect().top <= mid) { id = s.id; nm = s.dataset.secName; } }
+  const tick = id === "finale" ? "roadmap" : id;
+  if (id !== curSec) {
+    curSec = id;
+    secName.textContent = nm;
+    tickLinks.forEach((a) => a.classList.toggle("on", a.dataset.sec === tick));
+    tabLinks.forEach((a) => a.classList.toggle("on", a.dataset.sec === tick));
+  }
+}
+
+// Videos laden erst, wenn sie in Sicht kommen, und laufen nur, solange man sie sieht
+function lazyVid(v, src) {
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (RM) return;
+    if (e.isIntersecting) { if (src && !v.getAttribute("src")) v.src = src; v.play().catch(() => {}); }
+    else v.pause();
+  }), { threshold: 0.1, rootMargin: "200px 0px" }).observe(v);
+}
+lazyVid(hv, null);
+lazyVid($("#healVid"), "assets/video/heal.mp4");
+lazyVid($("#finVid"), "assets/video/finale.mp4");
+
+/* ================= Körperkarte ================= */
+const body = $("#body"), bodyImgs = $$("img", body), oVid = $("#oVid"), oWipe = $("#oWipe"), otabs = $("#otabs");
+let sel = -1, autoCycle = true, cycleT = 0, mapVisible = false, swapT = 0;
+ORG.forEach((o, i) => {
+  const h = document.createElement("button");
+  h.className = "hot"; h.setAttribute("aria-label", o.n); h.tabIndex = -1;
+  const [y, x0, x1] = o.hot;
+  h.style.top = y + "%"; h.style.left = x0 + "%"; h.style.width = (x1 - x0) + "%";
+  h.addEventListener("click", () => { autoCycle = false; select(i); });
+  h.addEventListener("mouseenter", () => { if (FINE) { autoCycle = false; select(i); } });
+  body.appendChild(h);
+  const t = document.createElement("button");
+  t.setAttribute("role", "tab"); t.innerHTML = `0${i + 1} ${o.n}<span class="bar"></span>`;
+  t.addEventListener("click", () => { autoCycle = false; select(i); });
+  otabs.appendChild(t);
+});
+const tabBtns = $$("button", otabs);
+function setClip() {
+  const o = ORG[sel];
+  oVid.poster = `assets/video/clip-${o.clip}.webp`;
+  if (!RM && mapVisible) { oVid.src = `assets/video/clip-${o.clip}.mp4`; oVid.play().catch(() => {}); }
+}
+function select(i) {
+  if (i === sel) return;
+  sel = i; cycleT = performance.now();
+  const o = ORG[i];
+  bodyImgs.forEach((im, k) => im.classList.toggle("on", k === i));
+  tabBtns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); b.querySelector(".bar").style.width = ""; });
+  $("#oNo").textContent = "Organ 0" + (i + 1);
+  $("#oSpace").textContent = o.space;
+  scramble($("#oName"), o.n.toUpperCase());
+  $("#oVerb").textContent = o.verb;
+  $("#oInv").textContent = o.inv;
+  $("#oInvChip").textContent = "Invader · " + o.inv;
+  $("#oRule").textContent = o.rule;
+  $("#oDesc").textContent = o.desc;
+  $("#oThreat").innerHTML = Array.from({ length: 8 }, (_, k) => `<b class="${k < o.threat ? "f" : ""}"></b>`).join("");
+  $("#oThreat").setAttribute("aria-label", `Threat ${o.threat} of 8`);
+  $("#oTests").innerHTML = o.tests.map((t, k) => `<li><span class="n">0${k + 1}</span><span class="t">${t[0]}</span><span class="lab g">Gold ${t[1]}</span></li>`).join("");
+  clearTimeout(swapT);
+  if (!RM) { oWipe.classList.remove("go"); void oWipe.offsetWidth; oWipe.classList.add("go"); swapT = setTimeout(setClip, 290); }
+  else setClip();
+}
+new IntersectionObserver((es) => es.forEach((e) => {
+  mapVisible = e.isIntersecting;
+  if (mapVisible && !RM) { if (!oVid.getAttribute("src")) setClip(); else oVid.play().catch(() => {}); cycleT = performance.now(); }
+  else oVid.pause();
+}), { threshold: 0.2 }).observe($("#panel"));
+select(0);
+function mapTick(now) {
+  if (!autoCycle || !mapVisible || RM) return;
+  const k = (now - cycleT) / 7000;
+  tabBtns[sel].querySelector(".bar").style.width = clamp(k, 0, 1) * 100 + "%";
+  if (k >= 1) select((sel + 1) % 8);
+}
+
+/* ================= Zellausgabe ================= */
+function optList(el, rows, onPick, initial) {
+  rows.forEach((r, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.innerHTML = `<span class="nm">${el.id === "lTint" ? `<i class="swatch" style="color:rgb(${r[3].join(",")})"></i>` : ""}${r[1]}</span><span class="nd">${r[2] || "Issued."}</span>`;
+    b.addEventListener("click", () => { $$("button", el).forEach((x) => x.classList.remove("on")); b.classList.add("on"); onPick(r); });
+    if (i === initial) b.classList.add("on");
+    li.appendChild(b); el.appendChild(li);
+  });
+}
+const spImg = $("#spImg");
+optList($("#lType"), CELLS, (r) => {
+  spImg.style.opacity = 0;
+  setTimeout(() => { spImg.src = `assets/cell-${r[0]}.webp`; spImg.style.opacity = 1; }, 160);
+  scramble($("#spName"), r[1].toUpperCase());
+  $("#spBio").textContent = r[3];
+  $("#spNeeds").innerHTML = r[2] ? `Needs: <span class="wh">${r[2]}</span>` : `<span class="cy">Issued.</span>`;
+}, 0);
+optList($("#lTrail"), TRAILS, (r) => { ST.trail = r[0]; }, 3);
+optList($("#lTint"), TINTS, (r) => { ST.tint = r[3]; document.documentElement.style.setProperty("--cyan", `rgb(${r[3].join(",")})`); }, 0);
+
+/* ================= Personalakte ================= */
+const cols = $("#cols");
+for (const [grp, rows] of Object.entries(FILE)) {
+  const d = document.createElement("div");
+  d.innerHTML = `<h4 class="lab">${grp}</h4>` + rows.map((r) => `<div class="entry"${r[2] ? ` data-ach="${r[2]}"` : ""}><div class="t">${r[0]}</div><div class="l">${r[1]}${r[2] ? `<span class="here">◆ On this page</span>` : ""}</div></div>`).join("");
+  cols.appendChild(d);
+}
+const toast = $("#toast");
+let toastTimer = 0;
+function award(id) {
+  if (ST.got.has(id)) return;
+  ST.got.add(id);
+  const el = $(`.entry[data-ach="${id}"]`);
+  if (el) { el.classList.add("got", "flash"); const h = el.querySelector(".here"); if (h) h.textContent = "◆ Filed"; }
+  const n = ST.got.size;
+  $("#recN").textContent = n; $("#tabRec").textContent = n + "/31";
+  $("#toastT").textContent = el ? el.querySelector(".t").textContent : id;
+  $("#toastL").textContent = el ? el.querySelector(".l").firstChild.textContent : "";
+  toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
+}
+
+/* ================= Falle: ein kleines Level auf der Seite ================= */
+const trap = $("#trap"), tc = $("#trapCv"), tg = tc.getContext("2d");
+const trTime = $("#trTime"), trAtt = $("#trAtt"), trMsg = $("#trMsg"), trStamp = $("#trStamp");
+const PADMSG = FINE ? "Hover the pad to start" : "Touch the pad, swipe right";
+trMsg.textContent = PADMSG;
+const MIN = 1500, GOLD = 1.2;
+const T = { w: 0, h: 0, d: 1, state: "idle", t0: 0, attempts: 1, torn: false, tornT: 0, tearY: 0, failT: 0,
+  inv: { x: 0, y: 0, vx: 0, vy: 0 }, heal: -1, healO: [0, 0], px: -1, py: -1, lastX: null, parts: [], visible: false, failed: false };
+function tsize() {
+  const r = trap.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  T.w = r.width; T.h = r.height; T.d = d; tc.width = r.width * d; tc.height = r.height * d;
+  if (!T.inv.x) { T.inv.x = T.w * 0.8; T.inv.y = T.h * 0.55; }
+}
+tsize(); addEventListener("resize", tsize);
+new IntersectionObserver((es) => es.forEach((e) => { T.visible = e.isIntersecting; if (T.visible) tsize(); }), { threshold: 0 }).observe(trap);
+const pad = () => ({ x: T.w * 0.13, y: T.h * 0.58, r: clamp(T.w * 0.05, 24, 40) });
+const memX = () => T.w * 0.5;
+function stamp(text, sub, color) {
+  trStamp.innerHTML = text + (sub ? `<span class="sub">${sub}</span>` : "");
+  trStamp.style.color = color;
+  trStamp.classList.remove("show"); void trStamp.offsetWidth; trStamp.classList.add("show");
+}
+function burst(x, y, col, n, sp) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = sp * (0.3 + Math.random()); T.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, c: col }); }
+}
+function reset(msg) { T.state = "idle"; T.torn = false; T.lastX = null; trMsg.textContent = msg; trTime.textContent = "0.00"; }
+function fail(v) {
+  T.state = "fail"; T.failT = performance.now(); T.failed = true;
+  ST.deaths++; $("#stD").textContent = ST.deaths;
+  T.attempts++; trAtt.textContent = T.attempts;
+  stamp("Too slow.", `${fmt(v)} px/s · min 1500`, "#ffd35a");
+  trMsg.textContent = "The membrane holds · back to the pad";
+}
+trap.addEventListener("pointermove", (e) => {
+  const r = trap.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  T.px = x; T.py = y;
+  const p = pad(), onPad = Math.hypot(x - p.x, y - p.y) < p.r + 6;
+  const now = performance.now();
+  if (T.state === "idle" || T.state === "done" || (T.state === "fail" && now - T.failT > 300)) {
+    if (onPad) { T.state = "ready"; T.torn = false; T.heal = -1; trMsg.textContent = "Leave the pad to start"; trTime.textContent = "0.00"; }
+    else if (T.state === "idle") trMsg.textContent = PADMSG;
+  } else if (T.state === "ready" && !onPad) {
+    T.state = "run"; T.t0 = now; T.lastX = x; trMsg.textContent = "Tear the membrane · min 1500 px/s";
+  } else if (T.state === "run") {
+    const mx = memX();
+    if (T.lastX !== null && !T.torn && (T.lastX - mx) * (x - mx) <= 0 && T.lastX !== x) {
+      const v = P.v;
+      if (v >= MIN) {
+        T.torn = true; T.tornT = now; T.tearY = y;
+        burst(mx, y, [255, 211, 90], 46, 420); burst(mx, y, ST.tint, 30, 300);
+        trMsg.textContent = `Torn at ${fmt(v)} px/s · catch it`;
+      } else fail(v);
+    }
+    const iv = T.inv;
+    if (T.state === "run" && T.torn && Math.hypot(x - iv.x, y - iv.y) < 26) {
+      T.state = "done";
+      const time = (now - T.t0) / 1000;
+      trTime.textContent = time.toFixed(2);
+      T.heal = 0; T.healO = [iv.x, iv.y];
+      burst(iv.x, iv.y, [196, 255, 61], 40, 260); burst(iv.x, iv.y, ST.tint, 70, 540);
+      ST.caught++; $("#stC").textContent = ST.caught;
+      stamp("Neutralized.", `${time.toFixed(2)} s · ${time <= GOLD ? "Commended." : "Noted."}`, `rgb(${ST.tint.join(",")})`);
+      award("contact");
+      if (!T.failed) award("first");
+      trMsg.textContent = "Back to the pad for another run";
+    }
+  }
+  T.lastX = x;
+});
+trap.addEventListener("pointerleave", () => {
+  T.px = -1; T.lastX = null;
+  if (T.state === "run" || T.state === "ready") reset(PADMSG);
+});
+function trapTick(now, dt) {
+  if (!T.visible || !T.w) return;
+  const w = T.w, h = T.h, t = now / 1000, c = ST.tint, mx = memX(), iv = T.inv;
+  tg.setTransform(T.d, 0, 0, T.d, 0, 0);
+  tg.clearRect(0, 0, w, h);
+  if (T.state === "run") trTime.textContent = ((now - T.t0) / 1000).toFixed(2);
+  // Befall um den Erreger, Heilung als Welle in deiner Farbe
+  if (T.heal >= 0) T.heal = Math.min(T.heal + dt * 900, 2400);
+  const ia = T.heal >= 0 ? Math.max(0, 0.24 * (1 - T.heal / 700)) : 0.24;
+  if (ia > 0) {
+    const inf = tg.createRadialGradient(iv.x, iv.y, 0, iv.x, iv.y, h * 0.6);
+    inf.addColorStop(0, `rgba(196,255,61,${ia})`); inf.addColorStop(1, "rgba(196,255,61,0)");
+    tg.fillStyle = inf; tg.fillRect(0, 0, w, h);
+  }
+  if (T.heal >= 0 && T.heal < 2400) {
+    tg.strokeStyle = rgba(c, Math.max(0, 0.85 - T.heal / 2400)); tg.lineWidth = 16; tg.shadowColor = rgba(c, 1); tg.shadowBlur = 28;
+    tg.beginPath(); tg.arc(T.healO[0], T.healO[1], T.heal, 0, 6.283); tg.stroke(); tg.shadowBlur = 0;
+  }
+  // Startfeld
+  const p = pad();
+  tg.strokeStyle = rgba(c, T.state === "ready" ? 1 : 0.6); tg.lineWidth = 1.5;
+  tg.beginPath(); tg.arc(p.x, p.y, p.r, 0, 6.283); tg.stroke();
+  tg.beginPath();
+  for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283 + t * .3; tg.moveTo(p.x + Math.cos(a) * (p.r + 4), p.y + Math.sin(a) * (p.r + 4)); tg.lineTo(p.x + Math.cos(a) * (p.r + 9), p.y + Math.sin(a) * (p.r + 9)); }
+  tg.stroke();
+  tg.fillStyle = rgba(c, 0.75); tg.font = "700 10px Archivo, sans-serif"; tg.textAlign = "center"; tg.fillText("START", p.x, p.y + p.r + 24);
+  // Membran: Gold, wellig, reißt bei Tempo
+  const tk = T.torn ? clamp((now - T.tornT) / 380, 0, 1) : 0;
+  const failK = T.state === "fail" ? clamp(1 - (now - T.failT) / 600, 0, 1) : 0;
+  const gap = T.torn ? 26 + 80 * tk : 0;
+  tg.lineWidth = 2.2; tg.strokeStyle = "rgba(255,211,90,.92)"; tg.shadowColor = "rgba(255,211,90,.9)"; tg.shadowBlur = 14;
+  tg.beginPath();
+  let pen = false;
+  for (let y = 118; y <= h - 52; y += 4) {
+    if (T.torn && Math.abs(y - T.tearY) < gap) { pen = false; continue; }
+    const curl = T.torn ? Math.max(0, 1 - (Math.abs(y - T.tearY) - gap) / 60) * 10 * Math.sign(y - T.tearY) : 0;
+    const x = mx + Math.sin(y / 26 + t * 3) * 4 + Math.sin(y / 9 - t * 5) * 1.5 + failK * Math.sin(y / 14 + t * 40) * 10 + curl;
+    pen ? tg.lineTo(x, y) : tg.moveTo(x, y); pen = true;
+  }
+  tg.stroke(); tg.shadowBlur = 0;
+  tg.fillStyle = "#ffd35a"; tg.font = "700 10px Archivo, sans-serif"; tg.textAlign = "left"; tg.fillText("MIN 1500", mx + 10, 132);
+  // Erreger: gelbgrün, mit Geißel; flieht vor dir
+  if (T.state !== "done") {
+    if (T.px >= 0 && T.state === "run") {
+      const dx = iv.x - T.px, dy = iv.y - T.py, dist = Math.hypot(dx, dy) || 1;
+      if (dist < 160) { iv.vx += dx / dist * 1100 * dt; iv.vy += dy / dist * 1100 * dt; }
+    }
+    iv.vx += (Math.cos(t * .9) * 40 - (iv.x - w * .8) * 2.2) * dt; iv.vy += (Math.sin(t * 1.3) * 40 - (iv.y - h * .55) * 2.2) * dt;
+    iv.vx *= 0.94; iv.vy *= 0.94; iv.x += iv.vx * dt; iv.y += iv.vy * dt;
+    iv.x = clamp(iv.x, mx + 46, w - 34); iv.y = clamp(iv.y, 130, h - 60);
+    const r = 13, ang = Math.atan2(iv.vy, iv.vx) + Math.PI;
+    tg.save(); tg.translate(iv.x, iv.y);
+    tg.strokeStyle = "rgba(196,255,61,.7)"; tg.lineWidth = 1.4; tg.beginPath();
+    for (let k = 0; k <= 16; k++) {
+      const q = k / 16, wv = Math.sin(q * 9 - t * 14) * 4 * q;
+      const px = Math.cos(ang) * (r + q * 28) - Math.sin(ang) * wv, py = Math.sin(ang) * (r + q * 28) + Math.cos(ang) * wv;
+      k ? tg.lineTo(px, py) : tg.moveTo(px, py);
+    }
+    tg.stroke();
+    tg.shadowColor = "rgba(196,255,61,1)"; tg.shadowBlur = 16; tg.fillStyle = "rgba(50,70,8,.7)"; tg.strokeStyle = "#c4ff3d"; tg.lineWidth = 2;
+    tg.beginPath();
+    for (let k = 0; k <= 24; k++) { const a = k / 24 * 6.283, rr = r * (1 + 0.12 * Math.sin(a * 4 + t * 6)); k ? tg.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : tg.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    tg.closePath(); tg.fill(); tg.stroke();
+    tg.shadowBlur = 0; tg.fillStyle = "#e9ffb0"; tg.beginPath(); tg.arc(0, 0, 3.4, 0, 6.283); tg.fill();
+    if (!T.torn) { tg.strokeStyle = "rgba(255,211,90,.4)"; tg.lineWidth = 1; tg.setLineDash([3, 5]); tg.beginPath(); tg.arc(0, 0, r + 12, 0, 6.283); tg.stroke(); tg.setLineDash([]); }
+    tg.restore();
+  }
+  // Teilchen
+  for (let i = T.parts.length - 1; i >= 0; i--) {
+    const q = T.parts[i]; q.t += dt;
+    if (q.t > 0.9) { T.parts.splice(i, 1); continue; }
+    q.vx *= 0.93; q.vy *= 0.93; q.x += q.vx * dt; q.y += q.vy * dt;
+    tg.fillStyle = rgba(q.c, 1 - q.t / 0.9); tg.beginPath(); tg.arc(q.x, q.y, 2.2, 0, 6.283); tg.fill();
+  }
+}
+
+/* ================= Hauptschleife ================= */
+let lastNow = performance.now();
+function loop(now) {
+  const dt = Math.min((now - lastNow) / 1000, 0.05); lastNow = now;
+  hudTick(now);
+  drawCell(now);
+  heroTick();
+  mapTick(now);
+  trapTick(now, dt);
+  secTick();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

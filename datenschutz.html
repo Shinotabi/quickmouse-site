@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz · QUICKMOUSE</title><meta name="robots" content="noindex">
-<style>@font-face{font-family:"Archivo";src:url("assets/archivo-var-latin.woff") format("woff");font-weight:100 900;font-stretch:62% 125%}
-html{background:#04060c;color:rgba(255,255,255,.85)}body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 82,"wght" 400;
-max-width:760px;margin:0 auto;padding:64px 24px;line-height:1.6}h1{font-variation-settings:"wdth" 62,"wght" 820;font-size:64px;text-transform:uppercase;margin:0 0 32px;color:#fff}
-h2{font-variation-settings:"wdth" 100,"wght" 600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#73ffff;margin-top:40px}a{color:#73ffff}
+<style>@font-face{font-family:"Archivo";src:url("assets/archivo-var-latin.woff") format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+html{background:#05060c;color:rgba(236,244,255,.86)}body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 84,"wght" 400;margin:0;line-height:1.6;font-size:17px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(18px,3.6vw,64px);border-bottom:1px solid rgba(236,244,255,.12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img.sig{width:36px;height:36px;filter:drop-shadow(0 0 10px rgba(115,255,255,.35))}.brand img.wm{height:16px;width:auto}
+.back{font-variation-settings:"wdth" 100,"wght" 620;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:rgba(236,244,255,.6);text-decoration:none}.back:hover{color:#73ffff}
+main{max-width:760px;margin:0 auto;padding:clamp(48px,8vw,110px) 24px 120px}
+h1{font-variation-settings:"wdth" 62,"wght" 820;font-size:clamp(56px,9vw,110px);line-height:.88;text-transform:uppercase;margin:0 0 34px;color:#fff}
+h2{font-variation-settings:"wdth" 100,"wght" 650;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#73ffff;margin-top:44px}a{color:#73ffff}
 </style></head><body>
-<p><a href="index.html">← QUICKMOUSE</a></p>
+<header class="bar"><a class="brand" href="index.html" aria-label="QUICKMOUSE"><img class="sig" src="assets/signet-96.png" alt="" width="36" height="36"><img class="wm" src="assets/wordmark-1l.svg" alt="QUICKMOUSE" width="116" height="16"></a><a class="back" href="index.html">← Back to the body</a></header>
+<main>
 <h1>Datenschutz</h1>
 <p>Kurz: keine Cookies, keine Analyse, keine eingebetteten Inhalte Dritter, die Schrift liegt auf dieser Seite. Links zu Steam führen erst beim Klick zu Valve.</p>
 <h2>Verantwortlicher</h2>
@@ -17,10 +22,13 @@ notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Datei, Browser-Kennung), um
 GitHub speichert dabei die IP-Adresse zu Sicherheitszwecken. Die Daten können in die USA übermittelt werden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Näheres in der Datenschutzerklärung von GitHub.</p>
 <h2>Cookies und Analyse</h2>
 <p>Diese Seite setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.</p>
+<h2>Spielelemente auf der Seite</h2>
+<p>Tempoanzeige, Membran-Test und Akteneinträge laufen nur in deinem Browser. Mausbewegungen werden dafür im Arbeitsspeicher ausgewertet, nicht gespeichert und nicht übertragen. Beim Schließen der Seite ist alles weg. Videos und Bilder liegen auf dieser Seite selbst.</p>
 <h2>Links zu Steam</h2>
 <p>Die Links „Wishlist on Steam“ führen zur Shopseite bei Valve Corporation. Erst beim Klick gelten die Datenschutzbestimmungen von Valve.</p>
 <h2>Deine Rechte</h2>
 <p>Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Beschwerde bei einer Aufsichtsbehörde (Art. 15–21, 77 DSGVO).
 Verantwortlich ist die oben genannte Person.</p>
 <script>document.querySelectorAll(".mail").forEach(function(s){var e=s.dataset.u+"@"+s.dataset.d,a=document.createElement("a");a.href="mailto:"+e;a.textContent=e;s.replaceWith(a);});</script>
+</main>
 </body></html>
