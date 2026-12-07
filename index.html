@@ -278,33 +278,7 @@ section { position: relative; padding: clamp(90px, 12vw, 190px) 0; }
 .heal h2.disp { font-size: clamp(64px, 11vw, 210px); color: var(--cyan); text-shadow: 0 0 60px rgba(115,255,255,.35); }
 .heal p { max-width: 30em; margin: 0; }
 
-/* ---------- 04 Zellausgabe ---------- */
-.issue .grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: start; margin-top: clamp(30px, 4vw, 56px); }
-.issue .col h4 { margin: 0 0 10px; }
-.olist { list-style: none; margin: 0 0 30px; padding: 0; }
-.olist button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 7px 14px; text-align: left; position: relative; }
-.olist button .nm { font-variation-settings: "wdth" 84, "wght" 520; font-size: 15px; text-transform: uppercase; color: var(--mute); letter-spacing: .02em; transition: color .2s; }
-.olist button .nd { font-size: 9px; letter-spacing: .14em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; text-transform: uppercase; text-align: right; }
-.olist button::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: transparent; transition: background .2s; }
-.olist button:hover .nm, .olist button.on .nm { color: #fff; }
-.olist button.on::before { background: var(--cyan); }
-.olist button.on .nd { color: var(--cyan); }
-.specimen { position: relative; text-align: center; }
-.specimen .ring { position: relative; aspect-ratio: 1; width: min(100%, 440px); margin: 0 auto; }
-.specimen .ring::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(115,255,255,.2), transparent 62%); animation: breathe 4s ease-in-out infinite; }
-@keyframes breathe { 50% { transform: scale(1.08); opacity: .7; } }
-.specimen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: opacity .16s;
-  -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 66%); mask-image: radial-gradient(circle, #000 42%, transparent 66%);
-  animation: float 6s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(4deg); } }
-.specimen .nm { font-size: clamp(36px, 3.6vw, 62px); color: #fff; margin-top: 10px; }
-.specimen .bio { font-size: clamp(18px, 1.5vw, 24px); color: var(--text); margin-top: 8px; }
-.specimen .needs { margin-top: 16px; }
-.issue .intro { max-width: 34em; color: var(--mute); margin: 18px 0 0; font-size: clamp(17px, 1.3vw, 20px); }
-.issue .intro b { color: #fff; font-variation-settings: "wdth" 84, "wght" 600; }
-.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 8px currentColor; background: currentColor; }
-
-/* ---------- 05 Einsatzplan ---------- */
+/* ---------- 04 Einsatzplan ---------- */
 .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 4vw, 56px); }
 .phase { padding: clamp(24px, 2.6vw, 40px); position: relative; }
 .phase.now { --cc: var(--cyan); background-color: rgba(115,255,255,.035); }
@@ -344,8 +318,6 @@ footer .links a:hover { color: #fff; }
 @media (max-width: 1180px) {
   .tabs { display: none; }
   .top > .btn { margin-left: auto; }
-  .issue .grid { grid-template-columns: 1fr 1fr; }
-  .issue .specimen { grid-column: 1 / -1; order: -1; }
 }
 @media (max-width: 900px) {
   :root { --nav: 60px; }
@@ -360,7 +332,6 @@ footer .links a:hover { color: #fff; }
   .heal .cap { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 @media (max-width: 560px) {
-  .issue .grid { grid-template-columns: 1fr; }
   .top { gap: 14px; }
   .top > .btn { padding: 0 14px; }
   .brand img.wm { display: none; }
@@ -393,7 +364,6 @@ footer .links a:hover { color: #fff; }
   <nav class="tabs" aria-label="Sections">
     <a href="#engine" data-sec="engine">Engine</a>
     <a href="#organs" data-sec="organs">Map</a>
-    <a href="#cell" data-sec="cell">Cell</a>
     <a href="#roadmap" data-sec="roadmap">Roadmap</a>
   </nav>
   <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist <span class="ar">→</span></a>
@@ -405,8 +375,7 @@ footer .links a:hover { color: #fff; }
     <a href="#engine" data-sec="engine" aria-label="The engine"><span>01</span></a>
     <a href="#organs" data-sec="organs" aria-label="The map"><span>02</span></a>
     <a href="#heal" data-sec="heal" aria-label="Neutralized"><span>03</span></a>
-    <a href="#cell" data-sec="cell" aria-label="Cell issue"><span>04</span></a>
-    <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>05</span></a>
+    <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>04</span></a>
   </div>
   <div class="lab">Sector <span class="nm" id="secName">Live footage</span></div>
 </nav>
@@ -543,38 +512,10 @@ footer .links a:hover { color: #fff; }
   </div>
 </section>
 
-<!-- ============ 04 ZELLE ============ -->
-<section class="issue" id="cell" data-sec-name="Cell issue">
-  <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Cell issue</span><i></i><span class="lab">9 cells · 5 trails · 4 tints</span></div>
-    <h2 class="disp" data-rv>Earn your<br>papers.</h2>
-    <p class="intro" data-rv="2">Heal the body and the system issues you more: <b>new immune cells, trails and tints</b> to make your cell your own. Cosmetic only, same hitbox. Try them on right here.</p>
-    <div class="grid">
-      <div class="col" data-rv="2">
-        <h4 class="lab">Type</h4>
-        <ul class="olist" id="lType"></ul>
-      </div>
-      <div class="specimen" data-rv="2">
-        <div class="ring"><img id="spImg" src="assets/cell-killer.webp" alt="" width="340" height="340"></div>
-        <div class="lab cy">Specimen</div>
-        <div class="nm disp" id="spName">Killer T cell</div>
-        <div class="bio lt" id="spBio">CD8. Checks papers. Kills.</div>
-        <div class="lab needs" id="spNeeds"><span class="cy">Issued.</span></div>
-      </div>
-      <div class="col" data-rv="3">
-        <h4 class="lab">Trail <span class="cy">· tries on your cursor</span></h4>
-        <ul class="olist" id="lTrail"></ul>
-        <h4 class="lab">Tint <span class="cy">· tints this page</span></h4>
-        <ul class="olist" id="lTint"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 EINSATZPLAN ============ -->
+<!-- ============ 04 EINSATZPLAN ============ -->
 <section class="roadmap" id="roadmap" data-sec-name="Roadmap">
   <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">05</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
+    <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
     <h2 class="disp" data-rv>Mission log.</h2>
     <div class="road">
       <div class="phase now cm" data-rv>
@@ -682,24 +623,8 @@ const ORG = [
     tests: [["Sinus rhythm", "4.90"], ["Fibrillation", "5.10"], ["Patient zero", "7.80"]],
     desc: "Four chambers, one rhythm. Ride the contraction through the valves. Patient zero is waiting at the centre.", clip: "heart", hot: [27.5, 48, 90] },
 ];
-const CELLS = [
-  ["killer", "Killer T cell", "", "CD8. Checks papers. Kills."],
-  ["helper", "Helper T cell", "Thymus passed.", "CD4. Trained in thymus."],
-  ["neutrophil", "Neutrophil", "Bloodstream passed.", "First on scene."],
-  ["macrophage", "Macrophage", "Lung passed.", "Alveolar. Eats everything."],
-  ["eosinophil", "Eosinophil", "Mucosa passed.", "Worm specialist. Big granules."],
-  ["nk", "NK cell", "Nerve passed.", "Natural killer. No papers."],
-  ["microglia", "Microglia", "Cortex passed.", "Brain resident. Always probing."],
-  ["bcell", "B cell", "Lymph passed.", "Armed with antibodies."],
-  ["memory", "Memory T cell", "Heart passed.", "Has seen it all."],
-];
-const TRAILS = [["none", "None", ""], ["cytokine", "Cytokines", "First contact."], ["pulse", "Signal", "No paperwork."],
-  ["ribbon", "Cytoplasm", "Excessive speed."], ["antibody", "Antibodies", "Lymph commended."]];
-const TINTS = [["cyan", "Cyan", "", [115, 255, 255]], ["ice", "Ice", "Lung commended.", [184, 236, 255]],
-  ["deep", "Deep", "Mucosa commended.", [80, 176, 255]], ["pearl", "Pearl", "Exemplary file.", [236, 242, 255]]];
-
 /* ================= Zustand (nur im Speicher, nichts wird gespeichert) ================= */
-const ST = { top: 0, trail: "ribbon", tint: [115, 255, 255] };
+const ST = { top: 0, tint: [115, 255, 255] };
 const fmt = (v) => Math.round(v).toLocaleString("en-US");
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -742,7 +667,7 @@ const fx = $("#fx"), g = fx.getContext("2d");
 let W = 0, H = 0, DPR = 1;
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; fx.width = W * DPR; fx.height = H * DPR; }
 size(); addEventListener("resize", size);
-const hist = [], motes = [];
+const hist = [];
 let hot = 0, hotT = 0, fxDirty = true;
 document.addEventListener("pointerover", (e) => { hotT = e.target.closest && e.target.closest("a,button") ? 1 : 0; });
 function drawCell(now) {
@@ -750,37 +675,18 @@ function drawCell(now) {
   const idle = now - P.last;
   if (P.inside && idle < 1500) hist.push([P.x, P.y, now]);
   while (hist.length && now - hist[0][2] > 340) hist.shift();
-  if (!fxDirty && !hist.length && !motes.length && (!P.inside || idle > 2500)) return;
+  if (!fxDirty && !hist.length && (!P.inside || idle > 2500)) return;
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
   fxDirty = false;
-  const c = ST.tint, tr = ST.trail;
-  if (hist.length > 2 && tr !== "none") {
-    if (tr === "ribbon") {
-      g.lineCap = "round";
-      for (let i = 1; i < hist.length; i++) {
-        const a = hist[i - 1], b = hist[i], k = i / hist.length;
-        g.strokeStyle = rgba(c, 0.55 * k); g.lineWidth = 1 + 9 * k * k;
-        g.beginPath(); g.moveTo(a[0] + 9, a[1] + 9); g.lineTo(b[0] + 9, b[1] + 9); g.stroke();
-      }
-    } else if (tr === "pulse") {
-      g.setLineDash([6, 8]); g.lineDashOffset = -now / 20; g.lineWidth = 1.6; g.strokeStyle = rgba(c, 0.8);
-      g.beginPath(); hist.forEach((p, i) => i ? g.lineTo(p[0] + 9, p[1] + 9) : g.moveTo(p[0] + 9, p[1] + 9)); g.stroke(); g.setLineDash([]);
-    } else if (tr === "cytokine") {
-      if (P.v > 200) motes.push({ x: P.x + 9 + (Math.random() - .5) * 10, y: P.y + 9 + (Math.random() - .5) * 10, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 40, t: now });
-    } else if (tr === "antibody") {
-      for (let i = 2; i < hist.length; i += 3) {
-        const p = hist[i], q = hist[i - 2], k = i / hist.length, ang = Math.atan2(p[1] - q[1], p[0] - q[0]);
-        g.save(); g.translate(p[0] + 9, p[1] + 9); g.rotate(ang + Math.PI / 2); g.strokeStyle = rgba(c, 0.85 * k); g.lineWidth = 1.3;
-        g.beginPath(); g.moveTo(0, 5); g.lineTo(0, 0); g.lineTo(-4, -4); g.moveTo(0, 0); g.lineTo(4, -4); g.stroke(); g.restore();
-      }
+  const c = ST.tint;
+  if (hist.length > 2) {
+    g.lineCap = "round";
+    for (let i = 1; i < hist.length; i++) {
+      const a = hist[i - 1], b = hist[i], k = i / hist.length;
+      g.strokeStyle = rgba(c, 0.55 * k); g.lineWidth = 1 + 9 * k * k;
+      g.beginPath(); g.moveTo(a[0] + 9, a[1] + 9); g.lineTo(b[0] + 9, b[1] + 9); g.stroke();
     }
-  }
-  for (let i = motes.length - 1; i >= 0; i--) {
-    const m = motes[i], a = (now - m.t) / 700;
-    if (a >= 1) { motes.splice(i, 1); continue; }
-    m.x += m.vx / 60; m.y += m.vy / 60;
-    g.fillStyle = rgba(c, 0.8 * (1 - a)); g.beginPath(); g.arc(m.x, m.y, 2.2 * (1 - a) + .6, 0, 6.283); g.fill();
   }
   if (!P.inside || idle > 2500) { fxDirty = true; return; }
   fxDirty = true;
@@ -959,27 +865,6 @@ function mapTick(now) {
   tabBtns[sel].querySelector(".bar").style.width = clamp(k, 0, 1) * 100 + "%";
   if (k >= 1) select((sel + 1) % 8);
 }
-
-/* ================= Zellausgabe ================= */
-function optList(el, rows, onPick, initial) {
-  rows.forEach((r, i) => {
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<span class="nm">${el.id === "lTint" ? `<i class="swatch" style="color:rgb(${r[3].join(",")})"></i>` : ""}${r[1]}</span><span class="nd">${i === 0 ? "Issued." : "Unlockable"}</span>`;
-    b.addEventListener("click", () => { $$("button", el).forEach((x) => x.classList.remove("on")); b.classList.add("on"); onPick(r); });
-    if (i === initial) b.classList.add("on");
-    li.appendChild(b); el.appendChild(li);
-  });
-}
-const spImg = $("#spImg");
-optList($("#lType"), CELLS, (r) => {
-  spImg.style.opacity = 0;
-  setTimeout(() => { spImg.src = `assets/cell-${r[0]}.webp`; spImg.style.opacity = 1; }, 160);
-  scramble($("#spName"), r[1].toUpperCase());
-  $("#spBio").textContent = r[3];
-  $("#spNeeds").innerHTML = r[2] ? `<span class="wh">Unlockable</span>` : `<span class="cy">Issued.</span>`;
-}, 0);
-optList($("#lTrail"), TRAILS, (r) => { ST.trail = r[0]; }, 3);
-optList($("#lTint"), TINTS, (r) => { ST.tint = r[3]; document.documentElement.style.setProperty("--cyan", `rgb(${r[3].join(",")})`); }, 0);
 
 /* ================= Falle: ein kleines Level auf der Seite ================= */
 const trap = $("#trap"), tc = $("#trapCv"), tg = tc.getContext("2d");
