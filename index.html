@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUICKMOUSE · Not on the list.</title>
+<meta name="description" content="You are a killer cell with no papers. Your mouse is the vehicle. A precision racer through eight organs of a living body. Wishlist on Steam.">
+<meta property="og:title" content="QUICKMOUSE · Not on the list.">
+<meta property="og:description" content="A precision racer for the mouse. You are the killer cell. Eight organs, one contact each.">
+<meta property="og:image" content="https://quickmouse.de/assets/og-image.jpg">
+<meta property="og:url" content="https://quickmouse.de/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/archivo-var-latin.woff") format("woff");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --ink: #04060c;
+  --ink-2: #0a0e18;
+  --line: rgba(255,255,255,.14);
+  --text: rgba(255,255,255,.88);
+  --mute: rgba(255,255,255,.55);
+  --cyan: #73ffff;        /* du: Killerzelle, Heilung */
+  --gold: #ffd35a;        /* Vorwarnung, Gold-Medaille */
+  --m: clamp(20px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--text); scroll-behavior: smooth; }
+body { margin: 0; font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 82, "wght" 420;
+  font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* Typografie wie im Spiel: Display extra-schmal und schwer, Labels gesperrt, Feines leicht */
+.display { font-variation-settings: "wdth" 62, "wght" 820; line-height: .88; letter-spacing: 0; text-transform: uppercase; margin: 0; }
+.label { font-variation-settings: "wdth" 100, "wght" 580; letter-spacing: .14em; font-size: 13px; text-transform: uppercase; color: var(--mute); }
+.label.cyan { color: var(--cyan); }
+.light { font-variation-settings: "wdth" 72, "wght" 250; text-transform: uppercase; letter-spacing: .01em; }
+.wrap { padding: 0 var(--m); max-width: 1600px; margin: 0 auto; }
+section { padding: clamp(72px, 11vw, 160px) 0; border-top: 1px solid var(--line); }
+h2.display { font-size: clamp(48px, 8vw, 128px); }
+.rule { width: 64px; height: 2px; background: var(--cyan); margin: 28px 0; border: 0; }
+
+/* Kopf */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--m); background: linear-gradient(rgba(4,6,12,.85), rgba(4,6,12,0)); }
+nav .brand { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+nav .brand img { width: 34px; height: 34px; }
+nav .links { display: flex; gap: clamp(14px, 2.5vw, 36px); }
+nav .links a { text-decoration: none; }
+nav .links a:hover { color: #fff; }
+
+/* Bühne */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(4,6,12,.86) 0%, rgba(4,6,12,.5) 38%, rgba(4,6,12,0) 64%),
+              linear-gradient(0deg, var(--ink) 0%, rgba(4,6,12,0) 30%); }
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(48px, 9vh, 120px); }
+.hero h1 { font-size: clamp(96px, 17vw, 300px); color: #fff; }
+.hero .tag { font-size: clamp(30px, 3.6vw, 56px); color: var(--cyan); margin: 18px 0 12px; }
+.hero p.sub { max-width: 34em; color: var(--text); margin: 0 0 34px; }
+.cta { display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; border: 1px solid var(--cyan); color: #fff;
+  text-decoration: none; background: rgba(115,255,255,.08); transition: background .2s; }
+.cta:hover { background: rgba(115,255,255,.2); }
+.cta.ghost { border-color: var(--line); background: none; }
+.ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Prämisse */
+.two { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.two p { font-size: clamp(18px, 1.5vw, 22px); max-width: 36em; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: clamp(48px, 7vw, 96px); }
+.pillars div { border-top: 1px solid var(--line); padding-top: 22px; }
+.pillars h3 { font-size: clamp(30px, 3vw, 44px); margin: 10px 0 12px; }
+.pillars p { color: var(--mute); margin: 0; }
+
+/* Reise */
+.organs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); }
+.organ { position: relative; background: var(--ink-2); overflow: hidden; }
+.organ img { width: 100%; aspect-ratio: 16/10; object-fit: cover; transition: transform .6s ease, filter .6s; filter: saturate(.9) brightness(.85); }
+.organ:hover img { transform: scale(1.04); filter: none; }
+.organ .txt { padding: 20px 22px 26px; }
+.organ .no { color: var(--cyan); }
+.organ h3 { font-size: clamp(30px, 2.6vw, 42px); margin: 6px 0 4px; }
+.organ .verb { color: var(--cyan); font-size: 20px; margin-bottom: 10px; }
+.organ p { color: var(--mute); font-size: 15px; margin: 0; }
+
+/* Vollbild-Bild */
+.bleed { position: relative; border-top: 1px solid var(--line); }
+.bleed img { width: 100%; height: min(80vh, 900px); object-fit: cover; }
+.bleed .cap { position: absolute; left: var(--m); bottom: var(--m); max-width: 32em; }
+.bleed .cap h2 { font-size: clamp(44px, 6vw, 96px); color: #fff; }
+.bleed::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(4,6,12,.9) 0%, rgba(4,6,12,0) 45%); }
+.bleed .cap { z-index: 2; }
+
+/* Zellen */
+.cells { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin-top: 48px; }
+.cells figure { margin: 0; background: var(--ink-2); padding: 0 0 16px; text-align: center; }
+.cells img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cells figcaption { font-size: 12px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: 72px; }
+.facts .n { font-variation-settings: "wdth" 68, "wght" 240; font-size: clamp(56px, 6vw, 96px); line-height: 1; color: #fff; }
+
+/* Roadmap */
+.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); }
+.road > div { background: var(--ink); padding: clamp(24px, 3vw, 44px); }
+.road h3 { font-size: clamp(40px, 4vw, 64px); margin: 12px 0 20px; }
+.road ul { list-style: none; padding: 0; margin: 0; }
+.road li { padding: 12px 0 12px 22px; border-top: 1px solid var(--line); position: relative; }
+.road li::before { content: ""; position: absolute; left: 0; top: 22px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--mute); }
+.road .now li::before { background: var(--cyan); border-color: var(--cyan); }
+.road .now { box-shadow: inset 0 2px 0 var(--cyan); }
+.road small { display: block; color: var(--mute); font-size: 14px; }
+.note { color: var(--mute); margin-top: 28px; font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
+footer a { text-decoration: none; }
+
+@media (max-width: 1100px) {
+  .organs { grid-template-columns: repeat(2, 1fr); }
+  .cells { grid-template-columns: repeat(3, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .two, .pillars, .road { grid-template-columns: 1fr; }
+  nav .links a:not(.steam) { display: none; }
+  .hero::after { background: linear-gradient(0deg, rgba(4,6,12,.95) 0%, rgba(4,6,12,.5) 55%, rgba(4,6,12,.2) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand label" href="#top"><img src="assets/icon-64.png" alt="" width="34" height="34"><span>QUICKMOUSE</span></a>
+  <div class="links label">
+    <a href="#journey">Organs</a>
+    <a href="#cell">Your cell</a>
+    <a href="#roadmap">Roadmap</a>
+    <a class="steam cyan" href="https://store.steampowered.com/app/5768840/" rel="noopener">Steam</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <picture>
+    <source srcset="assets/hero-2560.webp 2560w, assets/hero-1600.webp 1600w" type="image/webp" sizes="100vw">
+    <img src="assets/hero-1600.jpg" alt="A cyan killer cell races through a glowing blood vessel">
+  </picture>
+  <div class="wrap">
+    <div class="label cyan">Immune response · Precision racing for the mouse</div>
+    <h1 class="display">Quick<br>Mouse</h1>
+    <div class="tag light">Not on the list.</div>
+    <p class="sub">You are a killer cell with no papers. Your mouse is the vehicle. Race through eight organs of a living body and catch every invader with a single clean contact.</p>
+    <div class="ctas">
+      <a class="cta label" href="https://store.steampowered.com/app/5768840/" rel="noopener" style="color:#fff">Wishlist on Steam →</a>
+      <a class="cta ghost label" href="#roadmap" style="color:#fff">Roadmap</a>
+    </div>
+  </div>
+</header>
+
+<section id="premise">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="label cyan">The premise</div>
+        <h2 class="display">Something got<br>into the body.</h2>
+        <hr class="rule">
+        <p>You are the cell that goes after it: a killer T cell without clearance, without a name, without papers. The immune system does not quite trust you. The invader trusts you even less.</p>
+        <p>QUICKMOUSE is a precision racer with no car and no keyboard. The cursor is the vehicle, your hand is the engine, speed is measured in pixels per second. Every test ends with one contact.</p>
+      </div>
+      <img src="assets/cell-800.png" alt="The killer cell: a cyan membrane around the cursor" width="800" height="800" loading="lazy">
+    </div>
+    <div class="pillars">
+      <div><div class="label">01</div><h3 class="display">The cursor is the vehicle</h3><p>No keys, no buttons. Every line is drawn by your hand, at the speed your hand can hold.</p></div>
+      <div><div class="label">02</div><h3 class="display">One contact. No mercy.</h3><p>Invaders flee, hide in the tissue and strike back. Touch the wall and you are back at the start in a third of a second.</p></div>
+      <div><div class="label">03</div><h3 class="display">Healing you can see</h3><p>Every catch sends a wave in your colour through the infected tissue. Progress is a body getting better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="label cyan">The journey · 8 organs · 26 tests</div>
+    <h2 class="display">Eight organs.<br>Eight rules.</h2>
+    <div class="organs">
+      <article class="organ"><img src="assets/organ-thymus.webp" alt="Thymus" loading="lazy"><div class="txt"><div class="label no">01</div><h3 class="display">Thymus</h3><div class="verb light">Know your own.</div><p>The school of killer cells. Catch the marked target. Never touch the body's own cells.</p></div></article>
+      <article class="organ"><img src="assets/organ-bloodstream.webp" alt="Bloodstream" loading="lazy"><div class="txt"><div class="label no">02</div><h3 class="display">Bloodstream</h3><div class="verb light">The vessels beat.</div><p>Vessels contract with the pulse. Membranes only tear at speed. A bacterium lashes its flagellum.</p></div></article>
+      <article class="organ"><img src="assets/organ-lung.webp" alt="Lung" loading="lazy"><div class="txt"><div class="label no">03</div><h3 class="display">Lung</h3><div class="verb light">Every breath moves you.</div><p>The airflow carries you in and out of the alveoli. A fungus drifts spore walls into your path.</p></div></article>
+      <article class="organ"><img src="assets/organ-mucosa.webp" alt="Mucosa" loading="lazy"><div class="txt"><div class="label no">04</div><h3 class="display">Mucosa</h3><div class="verb light">Pick your slime.</div><p>Mucus is thick, the worm is fast in it. The short, slow line or the long, free one.</p></div></article>
+      <article class="organ"><img src="assets/organ-nerve.webp" alt="Nerve" loading="lazy"><div class="txt"><div class="label no">05</div><h3 class="display">Nerve</h3><div class="verb light">Keep pace.</div><p>Gates at the nodes open only while the signal passes. A virus rides it ahead of you.</p></div></article>
+      <article class="organ"><img src="assets/organ-cortex.webp" alt="Cortex" loading="lazy"><div class="txt"><div class="label no">06</div><h3 class="display">Cortex</h3><div class="verb light">Remember the dark.</div><p>You only see what fires. Brain waves light the maze for a moment. A prion eats holes behind it.</p></div></article>
+      <article class="organ"><img src="assets/organ-lymph.webp" alt="Lymph node" loading="lazy"><div class="txt"><div class="label no">07</div><h3 class="display">Lymph</h3><div class="verb light">Multiply.</div><p>Get activated, divide, and steer six clones through narrow gaps. Every clone can catch.</p></div></article>
+      <article class="organ"><img src="assets/organ-heart.webp" alt="Heart" loading="lazy"><div class="txt"><div class="label no">08</div><h3 class="display">Heart</h3><div class="verb light">Ride the pump.</div><p>Four chambers, four valves, one rhythm. The systole throws you through. PATIENT ZERO is waiting.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="bleed">
+  <img src="assets/heal-2400.webp" alt="A cyan healing wave rolls through infected tissue after the catch" loading="lazy">
+  <div class="cap">
+    <div class="label cyan">After the catch</div>
+    <h2 class="display">Neutralized.</h2>
+    <p>The camera stays on the infected patch, and a wave in your colour heals it. In the heart, the whole organ beats free.</p>
+  </div>
+</div>
+
+<section id="cell">
+  <div class="wrap">
+    <div class="label cyan">The personnel file</div>
+    <h2 class="display">Earn your papers.</h2>
+    <div class="two" style="margin-top:28px">
+      <p>Thirty-one entries in your file, from FIRST CONTACT. to EXEMPLARY FILE. Every organ you clear issues a new immune cell to drive, with trails and tints to match. Cosmetic only. Same hitbox.</p>
+      <p class="label">Gold and silver times for every test · ghosts of your best line · replays of every attempt · deterministic simulation at 240&nbsp;Hz</p>
+    </div>
+    <div class="cells">
+      <figure><img src="assets/cell-killer.webp" alt="" loading="lazy"><figcaption class="label">Killer T cell</figcaption></figure>
+      <figure><img src="assets/cell-helper.webp" alt="" loading="lazy"><figcaption class="label">Helper T cell</figcaption></figure>
+      <figure><img src="assets/cell-neutrophil.webp" alt="" loading="lazy"><figcaption class="label">Neutrophil</figcaption></figure>
+      <figure><img src="assets/cell-macrophage.webp" alt="" loading="lazy"><figcaption class="label">Macrophage</figcaption></figure>
+      <figure><img src="assets/cell-eosinophil.webp" alt="" loading="lazy"><figcaption class="label">Eosinophil</figcaption></figure>
+      <figure><img src="assets/cell-nk.webp" alt="" loading="lazy"><figcaption class="label">NK cell</figcaption></figure>
+      <figure><img src="assets/cell-microglia.webp" alt="" loading="lazy"><figcaption class="label">Microglia</figcaption></figure>
+      <figure><img src="assets/cell-bcell.webp" alt="" loading="lazy"><figcaption class="label">B cell</figcaption></figure>
+      <figure><img src="assets/cell-memory.webp" alt="" loading="lazy"><figcaption class="label">Memory T cell</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><div class="n">8</div><div class="label">Organs</div></div>
+      <div><div class="n">26</div><div class="label">Tests</div></div>
+      <div><div class="n">31</div><div class="label">File entries</div></div>
+      <div><div class="n">1</div><div class="label">Contact each</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="label cyan">In development</div>
+    <h2 class="display">Roadmap.</h2>
+    <div class="road">
+      <div class="now">
+        <div class="label cyan">Now · playable</div>
+        <h3 class="display">The body</h3>
+        <ul>
+          <li>Eight organs, 26 tests, one contact each</li>
+          <li>Healing waves and the heart finale</li>
+          <li>Ghosts, replays, gold and silver times</li>
+          <li>The personnel file: 31 entries</li>
+          <li>Nine immune cells, trails and tints</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Next</div>
+        <h3 class="display">Closed alpha</h3>
+        <ul>
+          <li>Closed alpha on Steam<small>Keys for testers</small></li>
+          <li>Steam achievements, leaderboards, cloud saves</li>
+          <li>Full body sound<small>Heartbeat, breath, nerve crackle</small></li>
+          <li>More tests per organ</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Later</div>
+        <h3 class="display">Versus</h3>
+        <ul>
+          <li>Online race for two<small>Two mirrored halves of one organ, one invader in the middle</small></li>
+          <li>Sabotage<small>Every checkpoint you pass throws an obstacle into your rival's half</small></li>
+          <li>Abilities on the mouse buttons<small>In exploration</small></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Windows first. No dates until they are certain. Stylised, not clinical: no blood, no wounds.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display" style="font-size:56px;color:#fff">Quick<br>Mouse</div>
+      <div class="light" style="color:var(--cyan);font-size:22px;margin-top:10px">Not on the list.</div>
+    </div>
+    <div class="label" style="text-align:right">
+      <a class="cyan" href="https://store.steampowered.com/app/5768840/" rel="noopener" style="color:var(--cyan)">Wishlist on Steam</a><br>
+      <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>
+      © 2026 QUICKMOUSE
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
