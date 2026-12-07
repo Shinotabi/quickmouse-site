@@ -136,13 +136,6 @@ h2.disp { font-size: clamp(54px, 8.4vw, 150px); color: #fff; }
 .hud-sector > .lab { display: none; }
 .hud-sector .nm { color: #fff; }
 
-/* Toast: neuer Akteneintrag */
-.toast { position: fixed; right: var(--m); top: calc(var(--nav) + 16px); z-index: 50; width: min(340px, calc(100vw - 2 * var(--m)));
-  padding: 16px 18px 16px 20px; background: rgba(8,12,22,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 2px 0 0 var(--cyan), 0 20px 60px rgba(0,0,0,.5); transform: translateX(calc(100% + 80px)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.toast.show { transform: none; }
-.toast .t { font-variation-settings: "wdth" 72, "wght" 300; font-size: 26px; color: #fff; text-transform: uppercase; line-height: 1.05; margin: 6px 0 4px; }
-
 /* ---------- Bühne: Live-Material ---------- */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #000; }
 .hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -307,26 +300,11 @@ section { position: relative; padding: clamp(90px, 12vw, 190px) 0; }
 .specimen .nm { font-size: clamp(36px, 3.6vw, 62px); color: #fff; margin-top: 10px; }
 .specimen .bio { font-size: clamp(18px, 1.5vw, 24px); color: var(--text); margin-top: 8px; }
 .specimen .needs { margin-top: 16px; }
+.issue .intro { max-width: 34em; color: var(--mute); margin: 18px 0 0; font-size: clamp(17px, 1.3vw, 20px); }
+.issue .intro b { color: #fff; font-variation-settings: "wdth" 84, "wght" 600; }
 .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 8px currentColor; background: currentColor; }
 
-/* ---------- 05 Personalakte ---------- */
-.file .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
-.file .stats { display: flex; gap: clamp(20px, 3vw, 48px); }
-.file .stats .num { font-size: clamp(30px, 3vw, 48px); color: #fff; margin-top: 6px; }
-.file .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2.6vw, 44px); margin-top: clamp(34px, 4vw, 64px); }
-.file .cols h4 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); color: var(--cyan); }
-.entry { padding: 11px 0 11px 14px; position: relative; }
-.entry::before { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 2px; background: var(--line); }
-.entry .t { font-variation-settings: "wdth" 72, "wght" 300; font-size: 20px; text-transform: uppercase; color: var(--dim); line-height: 1.05; transition: color .4s; }
-.entry .l { font-size: 9px; letter-spacing: .14em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; margin-top: 4px; text-transform: uppercase; }
-.entry .here { display: inline-block; margin-left: 8px; color: var(--cyan); }
-.entry.got::before { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-.entry.got .t { color: #fff; }
-.entry.got .l { color: var(--text); }
-.entry.flash { animation: got 1.4s ease-out; }
-@keyframes got { 0% { background: rgba(115,255,255,.3); } 100% { background: transparent; } }
-
-/* ---------- 06 Einsatzplan ---------- */
+/* ---------- 05 Einsatzplan ---------- */
 .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 4vw, 56px); }
 .phase { padding: clamp(24px, 2.6vw, 40px); position: relative; }
 .phase.now { --cc: var(--cyan); background-color: rgba(115,255,255,.035); }
@@ -368,7 +346,6 @@ footer .links a:hover { color: #fff; }
   .top > .btn { margin-left: auto; }
   .issue .grid { grid-template-columns: 1fr 1fr; }
   .issue .specimen { grid-column: 1 / -1; order: -1; }
-  .file .cols { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
   :root { --nav: 60px; }
@@ -383,7 +360,7 @@ footer .links a:hover { color: #fff; }
   .heal .cap { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 @media (max-width: 560px) {
-  .issue .grid, .file .cols { grid-template-columns: 1fr; }
+  .issue .grid { grid-template-columns: 1fr; }
   .top { gap: 14px; }
   .top > .btn { padding: 0 14px; }
   .brand img.wm { display: none; }
@@ -417,7 +394,6 @@ footer .links a:hover { color: #fff; }
     <a href="#engine" data-sec="engine">Engine</a>
     <a href="#organs" data-sec="organs">Map</a>
     <a href="#cell" data-sec="cell">Cell</a>
-    <a href="#file" data-sec="file">Record<sup id="tabRec">0/31</sup></a>
     <a href="#roadmap" data-sec="roadmap">Roadmap</a>
   </nav>
   <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist <span class="ar">→</span></a>
@@ -430,17 +406,11 @@ footer .links a:hover { color: #fff; }
     <a href="#organs" data-sec="organs" aria-label="The map"><span>02</span></a>
     <a href="#heal" data-sec="heal" aria-label="Neutralized"><span>03</span></a>
     <a href="#cell" data-sec="cell" aria-label="Cell issue"><span>04</span></a>
-    <a href="#file" data-sec="file" aria-label="Personnel file"><span>05</span></a>
-    <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>06</span></a>
+    <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>05</span></a>
   </div>
   <div class="lab">Sector <span class="nm" id="secName">Live footage</span></div>
 </nav>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <div class="lab cy">Personnel file · new entry</div>
-  <div class="t" id="toastT">First contact.</div>
-  <div class="lab" id="toastL">Catch one invader.</div>
-</div>
 
 <!-- ============ BÜHNE ============ -->
 <section class="hero" id="top" data-sec-name="Live footage">
@@ -576,8 +546,9 @@ footer .links a:hover { color: #fff; }
 <!-- ============ 04 ZELLE ============ -->
 <section class="issue" id="cell" data-sec-name="Cell issue">
   <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Cell issue</span><i></i><span class="lab">Cosmetic only · same hitbox</span></div>
+    <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Cell issue</span><i></i><span class="lab">9 cells · 5 trails · 4 tints</span></div>
     <h2 class="disp" data-rv>Earn your<br>papers.</h2>
+    <p class="intro" data-rv="2">Heal the body and the system issues you more: <b>new immune cells, trails and tints</b> to make your cell your own. Cosmetic only, same hitbox. Try them on right here.</p>
     <div class="grid">
       <div class="col" data-rv="2">
         <h4 class="lab">Type</h4>
@@ -600,27 +571,10 @@ footer .links a:hover { color: #fff; }
   </div>
 </section>
 
-<!-- ============ 05 AKTE ============ -->
-<section class="file" id="file" data-sec-name="Personnel file">
-  <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">05</span><span class="lab">Personnel file</span><i></i><span class="lab">31 entries</span></div>
-    <div class="head">
-      <h2 class="disp" data-rv><span id="recN">0</span>/31<br>on record.</h2>
-      <div class="stats" data-rv="2">
-        <div><div class="lab">Caught</div><div class="num" id="stC">0</div></div>
-        <div><div class="lab">Deaths</div><div class="num" id="stD">0</div></div>
-        <div><div class="lab">Top speed</div><div class="num"><span id="stS">0</span> <span class="lab">px/s</span></div></div>
-      </div>
-    </div>
-    <p class="note" data-rv="2">Three entries can be filed right here, on this page. <span class="cy">Look for the marker.</span> The rest is waiting in the body.</p>
-    <div class="cols" id="cols"></div>
-  </div>
-</section>
-
-<!-- ============ 06 EINSATZPLAN ============ -->
+<!-- ============ 05 EINSATZPLAN ============ -->
 <section class="roadmap" id="roadmap" data-sec-name="Roadmap">
   <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">06</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
+    <div class="shead" data-rv><span class="lab cy">05</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
     <h2 class="disp" data-rv>Mission log.</h2>
     <div class="road">
       <div class="phase now cm" data-rv>
@@ -631,8 +585,7 @@ footer .links a:hover { color: #fff; }
           <li>Eight organs, 26 tests, one contact each</li>
           <li>Healing waves and the heart finale</li>
           <li>Ghosts, replays, gold and silver times</li>
-          <li>The personnel file: 31 entries</li>
-          <li>Nine immune cells, trails and tints</li>
+          <li>Unlockable cells, trails and tints</li>
         </ul>
       </div>
       <div class="phase cm" data-rv="2">
@@ -744,21 +697,9 @@ const TRAILS = [["none", "None", ""], ["cytokine", "Cytokines", "First contact."
   ["ribbon", "Cytoplasm", "Excessive speed."], ["antibody", "Antibodies", "Lymph commended."]];
 const TINTS = [["cyan", "Cyan", "", [115, 255, 255]], ["ice", "Ice", "Lung commended.", [184, 236, 255]],
   ["deep", "Deep", "Mucosa commended.", [80, 176, 255]], ["pearl", "Pearl", "Exemplary file.", [236, 242, 255]]];
-const FILE = {
-  Journey: [["Certified self.", "Thymus passed."], ["In circulation.", "Bloodstream passed."], ["Airway cleared.", "Lung passed."], ["Barrier held.", "Mucosa passed."],
-    ["Signal restored.", "Nerve passed."], ["Memory intact.", "Cortex passed."], ["Node secured.", "Lymph passed."], ["Case closed.", "Heart passed."]],
-  Commendations: [["Thymus commended.", "All tests gold."], ["Bloodstream commended.", "All tests gold."], ["Lung commended.", "All tests gold."],
-    ["Mucosa commended.", "All tests gold."], ["Nerve commended.", "All tests gold."], ["Cortex commended.", "All tests gold."],
-    ["Lymph commended.", "All tests gold."], ["Heart commended.", "All tests gold."], ["Exemplary file.", "Every test gold."]],
-  Conduct: [["No false positives.", "Mimicry. No self harm."], ["Not poisoned.", "Immune response. No toxin."], ["Clean air.", "Spore season. No spores."],
-    ["Not digested.", "Acid bath. No acid."], ["Saltatory conduction.", "Saltatory. No closed channel."], ["Properly folded.", "Misfold. No vacuole."],
-    ["Full squad.", "Win with six clones."], ["Uncrushed.", "Patient zero. No crush."]],
-  Casework: [["First contact.", "Catch one invader.", "contact"], ["No paperwork.", "Pass on first attempt.", "first"], ["Excessive speed.", "Reach 2500 px/s.", "speed"],
-    ["Caseload.", "50 invaders caught."], ["Repeat offender.", "20 deaths, one test."], ["Persistent offender.", "100 deaths filed."]],
-};
 
 /* ================= Zustand (nur im Speicher, nichts wird gespeichert) ================= */
-const ST = { caught: 0, deaths: 0, top: 0, got: new Set(), trail: "ribbon", tint: [115, 255, 255] };
+const ST = { top: 0, trail: "ribbon", tint: [115, 255, 255] };
 const fmt = (v) => Math.round(v).toLocaleString("en-US");
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -781,19 +722,19 @@ addEventListener("pointermove", (e) => {
     if (l > 2) P.dir = [dx / l, dy / l];
   }
   P.x = e.clientX; P.y = e.clientY; P.last = performance.now(); P.inside = true;
-  if (e.pointerType === "mouse" && P.v > ST.top) { ST.top = P.v; if (P.v >= 2500) award("speed"); }
+  if (e.pointerType === "mouse" && P.v > ST.top) ST.top = P.v;
 }, { passive: true });
 document.documentElement.addEventListener("pointerleave", () => { P.inside = false; });
 addEventListener("blur", () => { P.inside = false; });
 
-const hudV = $("#hudV"), hudBar = $("#hudBar"), hudTop = $("#hudTop"), stS = $("#stS");
+const hudV = $("#hudV"), hudBar = $("#hudBar"), hudTop = $("#hudTop");
 let shownV = 0, lastTop = -1;
 function hudTick(now) {
   if (now - P.last > 90) P.v *= 0.82;
   shownV += (P.v - shownV) * 0.35;
   hudV.textContent = fmt(shownV);
   hudBar.style.width = clamp(shownV / 4000, 0, 1) * 100 + "%";
-  if (ST.top !== lastTop) { lastTop = ST.top; hudTop.textContent = ST.top > 0 ? "· top " + fmt(ST.top) : ""; stS.textContent = fmt(ST.top); }
+  if (ST.top !== lastTop) { lastTop = ST.top; hudTop.textContent = ST.top > 0 ? "· top " + fmt(ST.top) : ""; }
 }
 
 /* ================= Zelle am Cursor: Membran und Spur ================= */
@@ -1023,7 +964,7 @@ function mapTick(now) {
 function optList(el, rows, onPick, initial) {
   rows.forEach((r, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<span class="nm">${el.id === "lTint" ? `<i class="swatch" style="color:rgb(${r[3].join(",")})"></i>` : ""}${r[1]}</span><span class="nd">${r[2] || "Issued."}</span>`;
+    b.innerHTML = `<span class="nm">${el.id === "lTint" ? `<i class="swatch" style="color:rgb(${r[3].join(",")})"></i>` : ""}${r[1]}</span><span class="nd">${i === 0 ? "Issued." : "Unlockable"}</span>`;
     b.addEventListener("click", () => { $$("button", el).forEach((x) => x.classList.remove("on")); b.classList.add("on"); onPick(r); });
     if (i === initial) b.classList.add("on");
     li.appendChild(b); el.appendChild(li);
@@ -1035,32 +976,10 @@ optList($("#lType"), CELLS, (r) => {
   setTimeout(() => { spImg.src = `assets/cell-${r[0]}.webp`; spImg.style.opacity = 1; }, 160);
   scramble($("#spName"), r[1].toUpperCase());
   $("#spBio").textContent = r[3];
-  $("#spNeeds").innerHTML = r[2] ? `Needs: <span class="wh">${r[2]}</span>` : `<span class="cy">Issued.</span>`;
+  $("#spNeeds").innerHTML = r[2] ? `<span class="wh">Unlockable</span>` : `<span class="cy">Issued.</span>`;
 }, 0);
 optList($("#lTrail"), TRAILS, (r) => { ST.trail = r[0]; }, 3);
 optList($("#lTint"), TINTS, (r) => { ST.tint = r[3]; document.documentElement.style.setProperty("--cyan", `rgb(${r[3].join(",")})`); }, 0);
-
-/* ================= Personalakte ================= */
-const cols = $("#cols");
-for (const [grp, rows] of Object.entries(FILE)) {
-  const d = document.createElement("div");
-  d.innerHTML = `<h4 class="lab">${grp}</h4>` + rows.map((r) => `<div class="entry"${r[2] ? ` data-ach="${r[2]}"` : ""}><div class="t">${r[0]}</div><div class="l">${r[1]}${r[2] ? `<span class="here">◆ On this page</span>` : ""}</div></div>`).join("");
-  cols.appendChild(d);
-}
-const toast = $("#toast");
-let toastTimer = 0;
-function award(id) {
-  if (ST.got.has(id)) return;
-  ST.got.add(id);
-  const el = $(`.entry[data-ach="${id}"]`);
-  if (el) { el.classList.add("got", "flash"); const h = el.querySelector(".here"); if (h) h.textContent = "◆ Filed"; }
-  const n = ST.got.size;
-  $("#recN").textContent = n; $("#tabRec").textContent = n + "/31";
-  $("#toastT").textContent = el ? el.querySelector(".t").textContent : id;
-  $("#toastL").textContent = el ? el.querySelector(".l").firstChild.textContent : "";
-  toast.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
-}
 
 /* ================= Falle: ein kleines Level auf der Seite ================= */
 const trap = $("#trap"), tc = $("#trapCv"), tg = tc.getContext("2d");
@@ -1090,7 +1009,6 @@ function burst(x, y, col, n, sp) {
 function reset(msg) { T.state = "idle"; T.torn = false; T.lastX = null; trMsg.textContent = msg; trTime.textContent = "0.00"; }
 function fail(v) {
   T.state = "fail"; T.failT = performance.now(); T.failed = true;
-  ST.deaths++; $("#stD").textContent = ST.deaths;
   T.attempts++; trAtt.textContent = T.attempts;
   stamp("Too slow.", `${fmt(v)} px/s · min 1500`, "#ffd35a");
   trMsg.textContent = "The membrane holds · back to the pad";
@@ -1123,10 +1041,7 @@ trap.addEventListener("pointermove", (e) => {
       trTime.textContent = time.toFixed(2);
       T.heal = 0; T.healO = [iv.x, iv.y];
       burst(iv.x, iv.y, [196, 255, 61], 40, 260); burst(iv.x, iv.y, ST.tint, 70, 540);
-      ST.caught++; $("#stC").textContent = ST.caught;
       stamp("Neutralized.", `${time.toFixed(2)} s · ${time <= GOLD ? "Commended." : "Noted."}`, `rgb(${ST.tint.join(",")})`);
-      award("contact");
-      if (!T.failed) award("first");
       trMsg.textContent = "Back to the pad for another run";
     }
   }
