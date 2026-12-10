@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QUICKMOUSE · Heal your system.</title>
-<meta name="description" content="You are a killer cell with no papers. Hunt invaders through a living body as fast as your reflexes allow. One contact heals. Wishlist on Steam.">
+<meta name="description" content="You are a killer cell. Hunt invaders through a living body as fast as your reflexes allow. One contact heals. Wishlist on Steam.">
 <meta property="og:title" content="QUICKMOUSE · Heal your system.">
 <meta property="og:description" content="A reflex game for the mouse. You are the killer cell. One contact. Heal your system.">
 <meta property="og:image" content="https://quickmouse.de/assets/og-image.jpg">
@@ -352,7 +352,7 @@ footer .links a:hover { color: #fff; }
   <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist <span class="ar">→</span></a>
 </header>
 
-<nav class="hud-sector" aria-label="Sector">
+<nav class="hud-sector" aria-label="Section">
   <div class="ticks" id="ticks">
     <a href="#top" data-sec="top" aria-label="Live footage"><span>00</span></a>
     <a href="#reflex" data-sec="reflex" aria-label="The reflex"><span>01</span></a>
@@ -360,7 +360,7 @@ footer .links a:hover { color: #fff; }
     <a href="#heal" data-sec="heal" aria-label="Neutralized"><span>03</span></a>
     <a href="#roadmap" data-sec="roadmap" aria-label="Roadmap"><span>04</span></a>
   </div>
-  <div class="lab">Sector <span class="nm" id="secName">Live footage</span></div>
+  <div class="lab">Section <span class="nm" id="secName">Live footage</span></div>
 </nav>
 
 
@@ -381,7 +381,7 @@ footer .links a:hover { color: #fff; }
     <h1><img src="assets/logo-2l.webp" alt="QUICKMOUSE" width="1280" height="716"></h1>
     <div class="tag lt">Heal your system.</div>
     <div class="rule"></div>
-    <p class="caps">Killer cell. No papers.<br>Invaders run. Catch them.</p>
+    <p class="caps">Killer cell. Alone. Fast.<br>Invaders run. Catch them.</p>
     <div class="ctas">
       <a class="btn pri" href="https://store.steampowered.com/app/5768840/" rel="noopener">Wishlist on Steam <span class="ar">→</span></a>
       <a class="btn ghost cm" href="#reflex">Try the membrane <span class="ar">↓</span></a>
@@ -389,7 +389,7 @@ footer .links a:hover { color: #fff; }
   </div>
 
   <div class="reel">
-    <div class="lab"><span class="live">In-engine footage</span><span>4 of 8 cleared</span></div>
+    <div class="lab"><span class="live">In-engine footage</span><span>4 of 8 open</span></div>
     <div class="segs" id="segs"></div>
   </div>
   <a class="scrollcue" href="#reflex" aria-label="Scroll down"><i></i></a>
@@ -409,7 +409,7 @@ footer .links a:hover { color: #fff; }
     <div class="grid">
       <div>
         <h2 class="disp" data-rv>Your reflex<br>is the<br>cure.</h2>
-        <p class="big" data-rv="2"><b>You are the immune response.</b> Your cell goes where your hand goes, as fast as you react. Speed is measured in pixels per second, and every test ends with one contact.</p>
+        <p class="big" data-rv="2"><b>You are the immune response.</b> Your cell goes where your hand goes, as fast as you react. Speed is measured in pixels per second, and every level ends with one contact.</p>
         <p class="big" data-rv="3">Some membranes only tear at speed. Try one: <b>leave the pad, rip through at 1500&nbsp;px/s, catch the invader.</b></p>
         <div class="legend lab" data-rv="4"><span class="cy">You</span><span class="tx">Invader</span><span class="go">Warning</span></div>
       </div>
@@ -417,7 +417,7 @@ footer .links a:hover { color: #fff; }
         <div class="bg"></div>
         <canvas id="trapCv"></canvas>
         <div class="th">
-          <div><div class="lab"><span class="cy">00 Website</span><span class="dash"> —— </span>Test 01</div><div class="nm lt">Membrane</div></div>
+          <div><div class="lab"><span class="cy">00 Website</span><span class="dash"> —— </span>Level 01</div><div class="nm lt">Membrane</div></div>
           <div class="tm"><div class="num" id="trTime">0.00</div><div class="lab">Gold 1.20</div></div>
           <div class="at"><div class="lab">Attempt</div><div class="num" id="trAtt">1</div></div>
         </div>
@@ -436,7 +436,7 @@ footer .links a:hover { color: #fff; }
 <!-- ============ 02 KÖRPERKARTE ============ -->
 <section class="map" id="organs" data-sec-name="The map">
   <div class="wrap">
-    <div class="shead" data-rv><span class="lab cy">02</span><span class="lab">The map</span><i></i><span class="lab">4 of 8 cleared</span></div>
+    <div class="shead" data-rv><span class="lab cy">02</span><span class="lab">The map</span><i></i><span class="lab">4 of 8 open</span></div>
     <h2 class="disp" data-rv>Eight organs.<br>Eight rules.</h2>
     <div class="grid">
       <div class="panel" id="panel" data-rv="2">
@@ -448,7 +448,7 @@ footer .links a:hover { color: #fff; }
       <div class="preview cm" data-rv="3">
         <video id="oVid" muted playsinline loop preload="none"></video>
         <div class="wipe" id="oWipe"></div>
-        <div class="sealed" aria-hidden="true"><span class="lab">Classified</span><i></i><small class="lab">Clearance pending</small></div>
+        <div class="sealed" aria-hidden="true"><span class="lab">Unexplored</span><i></i><small class="lab">Not reached yet</small></div>
         <div class="frame cm"></div>
         <span class="chip lab live-chip"><span class="cy">● </span>Live</span>
         <span class="chip r lab" id="oInvChip">Invader</span>
@@ -474,14 +474,14 @@ footer .links a:hover { color: #fff; }
 <section class="roadmap" id="roadmap" data-sec-name="Roadmap">
   <div class="wrap">
     <div class="shead" data-rv><span class="lab cy">04</span><span class="lab">Roadmap</span><i></i><span class="lab">In development</span></div>
-    <h2 class="disp" data-rv>Mission log.</h2>
+    <h2 class="disp" data-rv>What comes next.</h2>
     <div class="road">
       <div class="phase now cm" data-rv>
         <div class="st lab"><span class="dot cy">Online</span><span>Now · playable</span></div>
         <h3 class="disp">The body</h3>
         <div class="pg"><b data-w="100%"></b></div>
         <ul>
-          <li>Eight organs, 26 tests, one contact each</li>
+          <li>Eight organs, 26 levels, one contact each</li>
           <li>Healing waves after every catch</li>
           <li>Ghosts, replays, gold and silver times</li>
           <li>Unlockable cells, trails and tints</li>
@@ -495,11 +495,11 @@ footer .links a:hover { color: #fff; }
           <li>Closed alpha on Steam<small>Keys for testers</small></li>
           <li>Steam achievements, leaderboards, cloud saves</li>
           <li>Full body sound<small>Heartbeat, breath, pulse</small></li>
-          <li>More tests per organ</li>
+          <li>More levels per organ</li>
         </ul>
       </div>
       <div class="phase cm" data-rv="3">
-        <div class="st lab"><span class="dot">Later</span><span>Classified</span></div>
+        <div class="st lab"><span class="dot">Later</span><span>Planned</span></div>
         <h3 class="disp">Versus</h3>
         <div class="pg"><b data-w="4%"></b></div>
         <ul>
@@ -517,7 +517,7 @@ footer .links a:hover { color: #fff; }
 <section class="finale" id="finale" data-sec-name="Patient zero">
   <div class="pulse" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="lab cy" data-rv>Organ 08 —— Classified</div>
+    <div class="lab cy" data-rv>Organ 08 —— Unexplored</div>
     <h2 class="disp" data-rv="2">Patient zero<br>is waiting.</h2>
     <div class="tag lt" data-rv="3">Heal your system.</div>
     <div class="ctas" data-rv="4">
@@ -555,7 +555,7 @@ if (FINE && !RM) document.documentElement.classList.add("cell");
 // Schnitte der Bühnen-Montage: s = Start im Video, o = Organ
 const CUTS = [{"s":0.0,"o":0},{"s":1.867,"o":1},{"s":3.867,"o":2},{"s":5.7,"o":3},{"s":7.7,"o":1},{"s":9.7,"o":0},{"s":11.533,"o":3},{"s":13.533,"o":2}];
 const ORG = [
-  { n: "Thymus", verb: "Know your own.", inv: "Test target", space: "Lobules",
+  { n: "Thymus", verb: "Know your own.", inv: "Training target", space: "Lobules",
     desc: "The school of killer cells. Every passing cell looks like a target. Only one is.", clip: "thymus" },
   { n: "Bloodstream", verb: "The vessels beat.", inv: "Bacterium", space: "Vessels over depth",
     desc: "Vessels contract with the pulse. A bacterium lashes its flagellum and spits toxin into your line.", clip: "bloodstream" },
@@ -563,14 +563,14 @@ const ORG = [
     desc: "Breathe with it. The fungus drifts spore walls into your path on every exhale.", clip: "lung" },
   { n: "Mucosa", verb: "Pick your slime.", inv: "Worm", space: "Folds, villus forests",
     desc: "The short, slow line through the slime or the long, free one around it. Your call, every time.", clip: "mucosa" },
-  { n: "Classified", verb: "Clearance pending.", inv: "Redacted", space: "Redacted",
-    desc: "File sealed. This organ is not cleared for release.", clip: null },
-  { n: "Classified", verb: "Clearance pending.", inv: "Redacted", space: "Redacted",
-    desc: "File sealed. This organ is not cleared for release.", clip: null },
-  { n: "Classified", verb: "Clearance pending.", inv: "Redacted", space: "Redacted",
-    desc: "File sealed. This organ is not cleared for release.", clip: null },
-  { n: "Classified", verb: "Patient zero is waiting.", inv: "Redacted", space: "Redacted",
-    desc: "File sealed. The last organ is not cleared for release.", clip: null },
+  { n: "Unexplored", verb: "Not reached yet.", inv: "Unknown", space: "Unknown",
+    desc: "Deeper in the body. Nobody has made it this far yet.", clip: null },
+  { n: "Unexplored", verb: "Not reached yet.", inv: "Unknown", space: "Unknown",
+    desc: "Deeper in the body. Nobody has made it this far yet.", clip: null },
+  { n: "Unexplored", verb: "Not reached yet.", inv: "Unknown", space: "Unknown",
+    desc: "Deeper in the body. Nobody has made it this far yet.", clip: null },
+  { n: "Unexplored", verb: "Patient zero is waiting.", inv: "Unknown", space: "Unknown",
+    desc: "The last organ. This is where it started.", clip: null },
 ];
 /* ================= Zustand (nur im Speicher, nichts wird gespeichert) ================= */
 const ST = { top: 0, tint: [115, 255, 255] };
@@ -860,7 +860,7 @@ trap.addEventListener("pointermove", (e) => {
       trTime.textContent = time.toFixed(2);
       T.heal = 0; T.healO = [iv.x, iv.y];
       burst(iv.x, iv.y, [196, 255, 61], 40, 260); burst(iv.x, iv.y, ST.tint, 70, 540);
-      stamp("Neutralized.", `${time.toFixed(2)} s · ${time <= GOLD ? "Commended." : "Noted."}`, `rgb(${ST.tint.join(",")})`);
+      stamp("Neutralized.", `${time.toFixed(2)} s · ${time <= GOLD ? "Gold." : "Healed."}`, `rgb(${ST.tint.join(",")})`);
       trMsg.textContent = "Back to the pad for another run";
     }
   }
