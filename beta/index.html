@@ -82,6 +82,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
 
   <h2><span data-i="h_play">2 · How to test</span><i></i></h2>
   <p data-i="play">Play normally from the start: unlock levels, open new organs, chase best times. We want to know where you get stuck, what is too easy, too hard or too long, and when you wanted one more try.</p>
+  <p data-i="report">Now and then, open SETUP in the game and press COPY next to TEST REPORT. Paste the text below into “Anything else?”, or into “What happened?” if it stutters. It carries your tries, best times and frame rates, so you don't have to type any numbers. The game never sends anything by itself.</p>
 
   <h2><span data-i="h_fb">3 · Feedback</span><i></i></h2>
   <div class="tabs" role="tablist">
@@ -216,11 +217,12 @@ const T = {
     n3: "Linux: an up-to-date graphics driver with Vulkan (Mesa or NVIDIA).", n4: "Please don't share images or videos publicly before release.",
     h_play: "2 · How to test",
     play: "Play normally from the start: unlock levels, open new organs, chase best times. We want to know where you get stuck, what is too easy, too hard or too long, and when you wanted one more try.",
+    report: "Now and then, open SETUP in the game and press COPY next to TEST REPORT. Paste the text below into “Anything else?”, or into “What happened?” if it stutters. It carries your tries, best times and frame rates, so you don't have to type any numbers. The game never sends anything by itself.",
     h_fb: "3 · Feedback", t_level: "One level", t_session: "After a session", t_bug: "Bug", t_perf: "Performance",
     hint_level: "A level felt great, unfair, confusing, too easy or too hard. One form per level.",
     hint_session: "After each play session: how far you got and how unlocking felt.",
     hint_bug: "Something broke. Screenshots: press F12 in Steam and describe what you see.",
-    hint_perf: "Stutter, low frame rate or input lag.",
+    hint_perf: "Stutter, low frame rate or input lag. The test report from SETUP already names your computer and settings: with it, both fields can stay empty.",
     organ: "Organ", choose: "Choose…", later: "A later organ", menu: "Menu / other", levelno: "Level number", os: "System",
     difficulty: "Difficulty", restart: "After a death: did you want to go again right away?", attempts: "Attempts until cleared (roughly)",
     unclear: "Anything unclear at first?", playtime: "Play time this session", pace: "Unlocking felt…", again: "Do you want to keep playing?",
@@ -244,11 +246,12 @@ const T = {
     n3: "Linux: aktueller Grafiktreiber mit Vulkan (Mesa oder NVIDIA).", n4: "Bitte keine Bilder oder Videos öffentlich teilen, solange das Spiel nicht erschienen ist.",
     h_play: "2 · So testest du",
     play: "Spiel ganz normal von vorn: Level freischalten, neue Organe öffnen, Bestzeiten jagen. Uns interessiert, wo du hängen bleibst, was zu leicht, zu schwer oder zu lang ist und wann du Lust auf „noch einmal“ hattest.",
+    report: "Öffne im Spiel ab und zu SETUP und drück bei TEST REPORT auf COPY. Den Text fügst du unten bei „Sonst noch was?“ ein, bei Ruckeln unter „Was ist passiert?“. Darin stehen Versuche, Bestzeiten und Bildraten, du musst also keine Zahlen abtippen. Von selbst verschickt das Spiel nichts.",
     h_fb: "3 · Feedback", t_level: "Ein Level", t_session: "Nach dem Spielen", t_bug: "Fehler", t_perf: "Performance",
     hint_level: "Ein Level war super, unfair, unklar, zu leicht oder zu schwer. Ein Formular pro Level.",
     hint_session: "Nach jeder Spielsession: wie weit du gekommen bist und wie sich das Freischalten angefühlt hat.",
     hint_bug: "Etwas ist kaputt. Screenshots: F12 in Steam drücken und beschreiben, was du siehst.",
-    hint_perf: "Ruckeln, wenig FPS oder Verzögerung.",
+    hint_perf: "Ruckeln, wenig FPS oder Verzögerung. Der Testbericht aus dem SETUP nennt Rechner und Einstellungen schon: Mit ihm können beide Felder leer bleiben.",
     organ: "Organ", choose: "Auswählen …", later: "Ein späteres Organ", menu: "Menü / Sonstiges", levelno: "Levelnummer", os: "System",
     difficulty: "Schwierigkeit", restart: "Nach einem Tod: wolltest du sofort nochmal?", attempts: "Versuche bis geschafft (ungefähr)",
     unclear: "War etwas zuerst unklar?", playtime: "Spielzeit dieser Session", pace: "Das Freischalten war …", again: "Willst du weiterspielen?",
@@ -333,6 +336,8 @@ $("#fb").addEventListener("submit", async e => {
   e.preventDefault();
   const values = {};
   for (const k of FIELDS[form]) { const v = value(k); if (v) values[k] = v; }
+  // Der Testbericht aus dem Spiel nennt den Rechner schon: Dann muss ihn niemand noch einmal abtippen
+  if (form === "perf" && !values.hardware && (values.what || "").includes("QUICKMOUSE TEST REPORT")) values.hardware = "see test report";
   const code = $("#code").value.trim();
   if (REQ[form].some(k => !values[k]) || !code) return say("e_missing", "err");
   if (!ENDPOINT) return say("e_off", "err");
