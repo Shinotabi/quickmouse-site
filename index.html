@@ -101,10 +101,17 @@ h2.disp { font-size: clamp(54px, 8.4vw, 150px); color: #fff; }
   padding: 0 var(--m); transition: background .3s, box-shadow .3s; }
 .top.solid { background: rgba(5,6,12,.8); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 var(--line); }
+/* Logo: Der Kasten umfasst nur die Buchstaben, Zelle und Lichthof ragen heraus. So steht die Schrift bündig im Raster. */
+.logo { display: block; position: relative; }
+.logo img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.logo.l1 { width: 138px; aspect-ratio: 2741 / 510; }
+.logo.l1 img { width: 145.93%; left: -11.49%; top: -80.78%; }
+.logo.l2 { width: clamp(180px, min(24vw, 37vh), 452px); aspect-ratio: 1527 / 1032; }
+.logo.l2 img { width: 183.37%; left: -20.89%; top: -30.81%; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand img.sig { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(115,255,255,.35)); transition: transform .4s; }
-.brand:hover img.sig { transform: rotate(-14deg) scale(1.06); }
-.brand img.wm { height: 28px; width: auto; }
+.brand img.sig { display: none; width: 46px; height: 46px; margin: -4px; }
+.brand .logo { margin-right: 32px; transition: opacity .2s; }
+.brand:hover .logo { opacity: .85; }
 .tabs { display: flex; gap: clamp(14px, 2.2vw, 34px); margin-left: auto; }
 .tabs a { position: relative; font-variation-settings: "wdth" 72, "wght" 300; font-size: 19px; text-transform: uppercase; color: var(--mute);
   padding: 6px 0; transition: color .2s; }
@@ -152,9 +159,9 @@ h2.disp { font-size: clamp(54px, 8.4vw, 150px); color: #fff; }
 .hud-lv .lab i { display: inline-block; width: 38px; height: 1px; background: var(--line-2); }
 .hud-lv .nm { font-size: clamp(26px, 2.6vw, 44px); color: #fff; margin-top: 4px; }
 .hero .brandblock { position: absolute; z-index: 3; left: var(--m); bottom: clamp(70px, 11vh, 150px); width: min(760px, 92vw); }
-.hero h1 { margin: 14px 0 0; }
-.hero h1 img { width: clamp(220px, min(34vw, 52vh), 640px); height: auto; filter: drop-shadow(0 6px 40px rgba(0,0,0,.45)); }
-.hero .tag { font-size: clamp(26px, min(3.3vw, 5vh), 58px); color: var(--cyan); margin: 18px 0 0; }
+.hero h1 { margin: 24px 0 0; }
+.hero h1 img { filter: drop-shadow(0 6px 30px rgba(0,0,0,.4)); }
+.hero .tag { font-size: clamp(26px, min(3.3vw, 5vh), 58px); color: var(--cyan); margin: 34px 0 0; }
 .hero .rule { width: 64px; height: 2px; background: var(--cyan); margin: 22px 0 18px; }
 .hero .caps { font-variation-settings: "wdth" 100, "wght" 620; letter-spacing: .16em; font-size: 13px; line-height: 2; color: #fff; margin: 0 0 30px; text-transform: uppercase; }
 .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -292,7 +299,7 @@ section { position: relative; padding: clamp(90px, 12vw, 190px) 0; }
 
 footer { border-top: 1px solid var(--line); padding: 46px 0 100px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-end; }
-footer .wm { height: 32px; width: auto; opacity: .9; }
+footer .logo.l1 { width: 172px; margin-bottom: 26px; }
 footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
 footer .links a:hover { color: #fff; }
 
@@ -317,7 +324,7 @@ footer .links a:hover { color: #fff; }
 @media (max-width: 560px) {
   .top { gap: 14px; }
   .top > .btn { padding: 0 14px; }
-  .brand img.wm { display: none; }
+  .brand .logo { display: none; } .brand img.sig { display: block; }
   .hero .caps { font-size: 11px; margin-bottom: 22px; }
   .btn { height: 52px; padding: 0 20px; font-size: 12px; }
   .hud-lv .lab i { width: 18px; }
@@ -337,8 +344,8 @@ footer .links a:hover { color: #fff; }
 
 <header class="top" id="topbar">
   <a class="brand" href="#top" aria-label="QUICKMOUSE, to the top">
-    <img class="sig" src="assets/signet-96.png" alt="" width="38" height="38">
-    <img class="wm" src="assets/logo-1l.webp" alt="QUICKMOUSE" width="144" height="28">
+    <img class="sig" src="assets/signet-96.png" alt="" width="46" height="46">
+    <span class="logo l1"><img src="assets/logo-1l.webp" alt="QUICKMOUSE" width="1000" height="345"></span>
   </a>
   <div class="hud-speed" aria-hidden="true">
     <span class="num v" id="hudV">0</span>
@@ -378,7 +385,7 @@ footer .links a:hover { color: #fff; }
 
   <div class="brandblock">
     <div class="lab cy">Immune response · Reflex game for the mouse</div>
-    <h1><img src="assets/logo-2l.webp" alt="QUICKMOUSE" width="1280" height="716"></h1>
+    <h1><span class="logo l2"><img src="assets/logo-2l.webp" alt="QUICKMOUSE" width="1400" height="918"></span></h1>
     <div class="tag lt">Heal your system.</div>
     <div class="rule"></div>
     <p class="caps">Your mouse is the killer cell.<br>Catch the invader. Beat the clock.</p>
@@ -528,7 +535,7 @@ footer .links a:hover { color: #fff; }
 <footer>
   <div class="wrap">
     <div>
-      <img class="wm" src="assets/logo-1l.webp" alt="QUICKMOUSE" width="165" height="32">
+      <span class="logo l1"><img src="assets/logo-1l.webp" alt="QUICKMOUSE" width="1000" height="345"></span>
       <div class="lab" style="margin-top:12px">© 2026 QUICKMOUSE · Immune response · Reflex game</div>
     </div>
     <div class="links lab">
